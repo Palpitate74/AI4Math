@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "2026-12-12T11:03:40.903643+00:00",
+  "iteration_id": "iteration-7-971085de7891454caba605825a4fc07f",
+  "iteration_index": 7,
+  "policy": "api",
+  "status": "evaluated",
+  "input_best_experiment_id": "val-agent-5-cauchy-270cc507",
+  "parent_experiment_id": "val-agent-5-cauchy-270cc507",
+  "candidate_experiment_id": "val-agent-7-cauchy-73e2a2da",
+  "proposal": {
+    "action": "propose",
+    "parent_experiment_id": "val-agent-5-cauchy-270cc507",
+    "changes": [
+      {
+        "field": "weight_mode",
+        "value": "soft_adaptive"
+      },
+      {
+        "field": "soft_weight_floor",
+        "value": 0.15
+      }
+    ],
+    "diagnostic_evidence": "slice_5 CEP90=29.53m with multistart_ambiguity_rate=0.4375, aspect_ratio_q90=14.38, weight_collapse_fraction=0.126; overall q90/q50=4.57, skew=-1.69",
+    "hypothesis": "Adding smooth iterative residual downweighting with a higher floor (0.15) will suppress the heavy positive range outliers driving slice_5's tail without collapsing weights, reducing CEP90 below 6.07m.",
+    "rationale": "Temporal weighting alone leaves residual-driven outliers (negative skew, q90/q50=4.57) under-controlled; soft_adaptive with floor 0.15 adds bounded residual downweighting while preventing the weight collapse (0.09-0.15) that would otherwise destabilize the ill-conditioned slice_5 geometry."
+  },
+  "candidate_method": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 4.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 8.0,
+    "weight_mode": "soft_adaptive",
+    "soft_weight_floor": 0.15,
+    "irls_iterations": 14
+  },
+  "candidate_canonical": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 4.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 8.0,
+    "weight_mode": "soft_adaptive",
+    "soft_weight_floor": 0.15,
+    "irls_iterations": 14
+  },
+  "decision": {
+    "accepted": false,
+    "reason": "Rejected: validation CEP90 did not strictly improve.",
+    "best_experiment_id": "val-agent-5-cauchy-270cc507",
+    "current_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 3.5726576420657037,
+      "median_error_m": 2.3462372880779636,
+      "cep50_m": 2.3462372880779636,
+      "cep90_m": 6.065783042071661,
+      "failure_rate_over_30m": 0.017361111111111112,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 50.54921719417709,
+      "mobile_detection": {
+        "precision": 0.6381118881118881,
+        "recall": 0.7635983263598326,
+        "f1": 0.6952380952380952
+      }
+    },
+    "candidate_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 3.922863020490777,
+      "median_error_m": 2.4448515092675844,
+      "cep50_m": 2.4448515092675844,
+      "cep90_m": 7.221513251666351,
+      "failure_rate_over_30m": 0.017361111111111112,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 48.49312250336071,
+      "mobile_detection": {
+        "precision": 0.6381118881118881,
+        "recall": 0.7635983263598326,
+        "f1": 0.6952380952380952
+      }
+    }
+  },
+  "model_traces": [
+    {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "response_id": "19b96004-0591-4756-af66-9367c6086719",
+      "prompt_version": "capstone-v1.0",
+      "prompt_chars": 12099,
+      "raw_response": "{\"action\":\"propose\",\"parent_experiment_id\":\"val-agent-5-cauchy-270cc507\",\"changes\":[{\"field\":\"weight_mode\",\"value\":\"soft_adaptive\"},{\"field\":\"soft_weight_floor\",\"value\":0.15}],\"diagnostic_evidence\":\"slice_5 CEP90=29.53m with multistart_ambiguity_rate=0.4375, aspect_ratio_q90=14.38, weight_collapse_fraction=0.126; overall q90/q50=4.57, skew=-1.69\",\"hypothesis\":\"Adding smooth iterative residual downweighting with a higher floor (0.15) will suppress the heavy positive range outliers driving slice_5's tail without collapsing weights, reducing CEP90 below 6.07m.\",\"rationale\":\"Temporal weighting alone leaves residual-driven outliers (negative skew, q90/q50=4.57) under-controlled; soft_adaptive with floor 0.15 adds bounded residual downweighting while preventing the weight collapse (0.09-0.15) that would otherwise destabilize the ill-conditioned slice_5 geometry.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 5456,
+        "completion_tokens": 239,
+        "total_tokens": 5695,
+        "cached_tokens": 768
+      },
+      "inference_seconds": 2.6228,
+      "attempt": 1
+    }
+  ],
+  "proposal_attempts": [
+    {
+      "attempt": 1,
+      "status": "valid",
+      "action": "propose"
+    }
+  ],
+  "error": null
+}

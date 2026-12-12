@@ -1,0 +1,36 @@
+{
+  "provenance": "pre_run_snapshot",
+  "protocol_version": "capstone-v1",
+  "created_at_utc": "2026-12-12T11:06:51.507789+00:00",
+  "scenario_digests": {
+    "final_validation": "98eeb3e535ef9ccccf1c8dc3afbc1f96f74a0d3abb82950d97f60f8a7f92c855",
+    "final_calibration": "c4d71ff8c1cd2124d9174c9415455be4c0c62666a6914f215b7e73c84986fc35",
+    "final_holdout_id": "9963d9964dd91668353dfb85ed3247d7b1a36c468f76befa8aa4723ffc473db1",
+    "final_holdout_ood": "b068a084ad6e61e0a58da4758fc0421974e952676ee71c1a4930cf436d880e88"
+  },
+  "generator": {
+    "version": "observable-static-v2",
+    "numpy": "2.4.6",
+    "source_sha256": {
+      "simulator.py": "4ccf0c36345fe32285172d22cca211dce706a87bce80d83dfb77b3e628bec3e3",
+      "calibration.py": "2e3c6753f279bd97ab5eeff225ab7d998f4ac81a174462b971b1511b1c1e1eaf",
+      "models.py": "d29c79bb1a862f7040991a4531ace6e873016f1be910729e56b327c9727f335b"
+    }
+  },
+  "execution": {
+    "version": "capstone-v1",
+    "scipy": "1.17.1",
+    "source_sha256": {
+      "final_models.py": "a77569013cccd78e9a3be1bf45a1fa0e070bc99949830d167082d981ad94af80",
+      "final_solvers.py": "590742f0d8517707eb96e804154177525e75688bebe6e5ccdd4cde183daa4223",
+      "calibration_uq.py": "3692dc7155582c03e07d7436558fa857821ca6cd2b56db23a5fe7011b93f9ea0",
+      "diagnostics.py": "0ffc0eb74a04dfa98865298cfea16e58c38f6f211373fe7fec28374a7a5798e8",
+      "final_runtime.py": "1194969c7295d7ec8ea74d189537c5bc60ef2dba4ff097aecaa65d162e546d5c",
+      "final_experiment.py": "e78955d416c682f4febfe8d5d586befbbf9e0ebd0ac1bcc26620c5fac2672d7c",
+      "final_prompts.py": "0ebf3e97961a0f55b35c03f8ed113edbb45b14a5f639ac68b816866fbc86fb4e",
+      "final_agent.py": "2cde8631376e82c4dade1cfd3ea2376f572d31cf02cce175e2285ab7a9f043ea",
+      "final_graph.py": "5989eb0102f8c5f919311de1baa70b591b9a72fa690e72a8ce0e90f6f8d992c1",
+      "scripts/run_final.py": "04e85c72cb9cf790b8daf7fb4e13d4b9a8d38e5ecf79dc57f986ca42a7953343"
+    }
+  }
+}

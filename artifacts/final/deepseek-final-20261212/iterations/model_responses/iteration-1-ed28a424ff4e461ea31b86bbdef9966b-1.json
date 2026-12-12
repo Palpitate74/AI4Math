@@ -1,0 +1,22 @@
+{
+  "iteration_id": "iteration-1-ed28a424ff4e461ea31b86bbdef9966b",
+  "iteration_index": 1,
+  "timestamp_utc": "2026-12-12T11:02:17.145589+00:00",
+  "trace": {
+    "provider": "openai",
+    "model": "deepseek-chat",
+    "response_id": "635df50c-6b48-417a-b510-467d4e9ebdd1",
+    "prompt_version": "capstone-v1.0",
+    "prompt_chars": 7802,
+    "raw_response": "{\"action\":\"propose\",\"parent_experiment_id\":\"val-baseline-nls\",\"changes\":[{\"field\":\"loss_family\",\"value\":\"cauchy\"},{\"field\":\"loss_scale_m\",\"value\":8.0}],\"diagnostic_evidence\":\"Overall residual skewness median -1.102, kurtosis 0.848, tail_to_median_ratio 3.692; slice_5 CEP90 58.05m with failure_rate 0.417 and skew -1.443; slice_4 skew -2.001.\",\"hypothesis\":\"Redescending Cauchy loss will suppress heavy positive NLOS range outliers, reducing CEP90 and >30m failure rate versus NLS while keeping median error within 110%.\",\"rationale\":\"Negative residual skewness and high tail-to-median ratio indicate heavy positive range outliers dominating the least-squares tail; Cauchy bounded influence downweights these, targeting slice_5/slice_4 tails without changing geometry handling.\"}",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 3997,
+      "completion_tokens": 204,
+      "total_tokens": 4201,
+      "cached_tokens": 0
+    },
+    "inference_seconds": 8.7963,
+    "attempt": 1
+  }
+}

@@ -1,0 +1,1889 @@
+{
+  "benchmark_id": "final-benchmark-20261212-v2",
+  "created_at_utc": "2026-12-12T12:38:04.744165+00:00",
+  "budget": 10,
+  "random_seeds": 10,
+  "canonical_search_space_size": 12390,
+  "protocol_manifest": {
+    "provenance": "pre_run_snapshot",
+    "protocol_version": "capstone-v1",
+    "created_at_utc": "2026-12-12T12:20:50.830670+00:00",
+    "scenario_digests": {
+      "final_validation": "98eeb3e535ef9ccccf1c8dc3afbc1f96f74a0d3abb82950d97f60f8a7f92c855",
+      "final_calibration": "c4d71ff8c1cd2124d9174c9415455be4c0c62666a6914f215b7e73c84986fc35",
+      "final_holdout_id": "9963d9964dd91668353dfb85ed3247d7b1a36c468f76befa8aa4723ffc473db1",
+      "final_holdout_ood": "b068a084ad6e61e0a58da4758fc0421974e952676ee71c1a4930cf436d880e88"
+    },
+    "generator": {
+      "version": "observable-static-v2",
+      "numpy": "2.4.6",
+      "source_sha256": {
+        "simulator.py": "4ccf0c36345fe32285172d22cca211dce706a87bce80d83dfb77b3e628bec3e3",
+        "calibration.py": "2e3c6753f279bd97ab5eeff225ab7d998f4ac81a174462b971b1511b1c1e1eaf",
+        "models.py": "d29c79bb1a862f7040991a4531ace6e873016f1be910729e56b327c9727f335b"
+      }
+    },
+    "execution": {
+      "version": "capstone-v1",
+      "scipy": "1.17.1",
+      "source_sha256": {
+        "final_models.py": "a77569013cccd78e9a3be1bf45a1fa0e070bc99949830d167082d981ad94af80",
+        "final_solvers.py": "590742f0d8517707eb96e804154177525e75688bebe6e5ccdd4cde183daa4223",
+        "calibration_uq.py": "3692dc7155582c03e07d7436558fa857821ca6cd2b56db23a5fe7011b93f9ea0",
+        "diagnostics.py": "0ffc0eb74a04dfa98865298cfea16e58c38f6f211373fe7fec28374a7a5798e8",
+        "final_runtime.py": "1194969c7295d7ec8ea74d189537c5bc60ef2dba4ff097aecaa65d162e546d5c",
+        "final_experiment.py": "e78955d416c682f4febfe8d5d586befbbf9e0ebd0ac1bcc26620c5fac2672d7c",
+        "final_prompts.py": "0ebf3e97961a0f55b35c03f8ed113edbb45b14a5f639ac68b816866fbc86fb4e",
+        "final_agent.py": "856b6bfd76c19246ef2f71919bac817599aaa2a80d37d419e3bccd1a2071a8ad",
+        "final_graph.py": "5989eb0102f8c5f919311de1baa70b591b9a72fa690e72a8ce0e90f6f8d992c1",
+        "scripts/run_final.py": "04e85c72cb9cf790b8daf7fb4e13d4b9a8d38e5ecf79dc57f986ca42a7953343"
+      }
+    }
+  },
+  "references": {
+    "midterm_nls": {
+      "holdout_id_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 9.682324013850275,
+        "median_error_m": 6.084662629566262,
+        "cep50_m": 6.084662629566262,
+        "cep90_m": 21.536838912018702,
+        "failure_rate_over_30m": 0.057291666666666664,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 0.806091203116921,
+        "mobile_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "holdout_ood_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 26.770951972036418,
+        "median_error_m": 18.79957501528811,
+        "cep50_m": 18.79957501528811,
+        "cep90_m": 56.770675889060655,
+        "failure_rate_over_30m": 0.3515625,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 1.091799130184275,
+        "mobile_detection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "midterm_winner": {
+      "holdout_id_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 7.412709326511188,
+        "median_error_m": 3.442984956419992,
+        "cep50_m": 3.442984956419992,
+        "cep90_m": 16.972788381250982,
+        "failure_rate_over_30m": 0.0546875,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 1.2777337446247354,
+        "mobile_detection": {
+          "precision": 0.995049504950495,
+          "recall": 0.3278955954323002,
+          "f1": 0.49325153374233127
+        }
+      },
+      "holdout_ood_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 20.229478419466833,
+        "median_error_m": 12.78884729695386,
+        "cep50_m": 12.78884729695386,
+        "cep90_m": 46.587332184101356,
+        "failure_rate_over_30m": 0.2838541666666667,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 1.5372578308188167,
+        "mobile_detection": {
+          "precision": 0.9198606271777003,
+          "recall": 0.43066884176182707,
+          "f1": 0.5866666666666666
+        }
+      }
+    }
+  },
+  "policies": {
+    "diagnostic": {
+      "policy": "diagnostic",
+      "seed": null,
+      "budget": 10,
+      "evaluated_count": 10,
+      "accepted_count": 3,
+      "validation_curve_cep90": [
+        27.595153648436153,
+        19.3558055474511,
+        16.311339422418726,
+        15.285498555653142,
+        15.285498555653142,
+        15.285498555653142,
+        15.285498555653142,
+        15.285498555653142,
+        15.285498555653142,
+        15.285498555653142,
+        15.285498555653142
+      ],
+      "final_method": {
+        "loss_family": "huber",
+        "loss_scale_m": 6.0,
+        "init_strategy": "multistart_pca_reflect",
+        "bias_mode": "fixed_zero",
+        "bias_reg_lambda": 8.0,
+        "weight_mode": "temporal",
+        "soft_weight_floor": 0.05,
+        "irls_iterations": 10
+      },
+      "final_canonical_method": {
+        "loss_family": "huber",
+        "loss_scale_m": 6.0,
+        "init_strategy": "multistart_pca_reflect",
+        "bias_mode": "fixed_zero",
+        "bias_reg_lambda": null,
+        "weight_mode": "temporal",
+        "soft_weight_floor": 0.05,
+        "irls_iterations": 10
+      },
+      "final_validation_metrics": {
+        "n_trials": 288,
+        "mean_error_m": 5.66951070794965,
+        "median_error_m": 2.5245134744590354,
+        "cep50_m": 2.5245134744590354,
+        "cep90_m": 15.285498555653142,
+        "failure_rate_over_30m": 0.020833333333333332,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 17.35217836057422,
+        "mobile_detection": {
+          "precision": 0.946969696969697,
+          "recall": 0.5230125523012552,
+          "f1": 0.6738544474393531
+        }
+      },
+      "steps": [
+        {
+          "step": 1,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "centroid",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "uniform",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 19.3558055474511,
+          "candidate_cep50_m": 2.89886384743558,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 19.3558055474511,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-baseline-val",
+            "changes": [
+              {
+                "field": "loss_family",
+                "value": "huber"
+              },
+              {
+                "field": "loss_scale_m",
+                "value": 6.0
+              }
+            ],
+            "diagnostic_evidence": "Observable residual heavy-tail ratio=2.80, min skewness=-2.00 across slices.",
+            "hypothesis": "Switching from squared loss to outer-weighted Huber M-estimation will suppress heavy positive range outliers.",
+            "rationale": "Convex Huber caps outlier influence while preserving global convergence before testing redescending losses."
+          }
+        },
+        {
+          "step": 2,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "uniform",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 16.311339422418726,
+          "candidate_cep50_m": 2.6820955993209177,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 16.311339422418726,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-1",
+            "changes": [
+              {
+                "field": "init_strategy",
+                "value": "multistart_pca_reflect"
+              }
+            ],
+            "diagnostic_evidence": "Observable beacon PCA aspect ratio q90=14.38 and GDOP q90=1.34.",
+            "hypothesis": "PCA-normal multistart with exact principal-axis mirror reflection will escape collinear mirror local minima.",
+            "rationale": "Near-collinear anchor geometry induces a bimodal distance objective where centroid starts fall into mirror basins."
+          }
+        },
+        {
+          "step": 3,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 15.285498555653142,
+          "candidate_cep50_m": 2.5245134744590354,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-2",
+            "changes": [
+              {
+                "field": "weight_mode",
+                "value": "temporal"
+              },
+              {
+                "field": "soft_weight_floor",
+                "value": 0.05
+              }
+            ],
+            "diagnostic_evidence": "Observable temporal range std q90/q50=2.73 indicates subset range instability.",
+            "hypothesis": "Adding smooth temporal stability prior weights will downweight unstable helpers without hard weight collapse.",
+            "rationale": "Outer weighting preserves exact M-estimation scale while damping temporally inconsistent range measurements."
+          }
+        },
+        {
+          "step": 4,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 12.490411692805232,
+          "candidate_cep50_m": 2.8201189469520433,
+          "accepted": false,
+          "reason": "Rejected: overall median error degraded beyond 10%.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "bias_mode",
+                "value": "joint_tikhonov"
+              },
+              {
+                "field": "bias_reg_lambda",
+                "value": 8.0
+              }
+            ],
+            "diagnostic_evidence": "Observable |residual_median|/MAD reaches 2.27, signaling global multiplicative range bias.",
+            "hypothesis": "Jointly estimating (x, y, b) with Tikhonov regularization lambda=8.0 will remove systematic calibration shift.",
+            "rationale": "Moderate Tikhonov damping keeps b identifiable on surrounding geometry while preventing collinear confounding."
+          }
+        },
+        {
+          "step": 5,
+          "candidate_method": {
+            "loss_family": "welsch",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 20.599664968122806,
+          "candidate_cep50_m": 2.0699625990685107,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "loss_family",
+                "value": "welsch"
+              }
+            ],
+            "diagnostic_evidence": "Overall tail/median=6.05, max abs_res q90/q50=6.04.",
+            "hypothesis": "Testing welsch outer-weighted M-estimation may further reduce tail CEP90 under asymmetric outliers.",
+            "rationale": "Comparing redescending vs bounded-influence loss family welsch on the same observable diagnostics."
+          }
+        },
+        {
+          "step": 6,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 18.193720161575932,
+          "candidate_cep50_m": 2.0627636080182885,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "loss_family",
+                "value": "cauchy"
+              }
+            ],
+            "diagnostic_evidence": "Overall tail/median=6.05, max abs_res q90/q50=6.04.",
+            "hypothesis": "Testing cauchy outer-weighted M-estimation may further reduce tail CEP90 under asymmetric outliers.",
+            "rationale": "Comparing redescending vs bounded-influence loss family cauchy on the same observable diagnostics."
+          }
+        },
+        {
+          "step": 7,
+          "candidate_method": {
+            "loss_family": "tukey",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 21.023103174516233,
+          "candidate_cep50_m": 1.916051181716996,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "loss_family",
+                "value": "tukey"
+              }
+            ],
+            "diagnostic_evidence": "Overall tail/median=6.05, max abs_res q90/q50=6.04.",
+            "hypothesis": "Testing tukey outer-weighted M-estimation may further reduce tail CEP90 under asymmetric outliers.",
+            "rationale": "Comparing redescending vs bounded-influence loss family tukey on the same observable diagnostics."
+          }
+        },
+        {
+          "step": 8,
+          "candidate_method": {
+            "loss_family": "soft_l1",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 14.718299932901116,
+          "candidate_cep50_m": 2.6715217186908977,
+          "accepted": false,
+          "reason": "Rejected: >30m failure rate increased.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "loss_family",
+                "value": "soft_l1"
+              }
+            ],
+            "diagnostic_evidence": "Overall tail/median=6.05, max abs_res q90/q50=6.04.",
+            "hypothesis": "Testing soft_l1 outer-weighted M-estimation may further reduce tail CEP90 under asymmetric outliers.",
+            "rationale": "Comparing redescending vs bounded-influence loss family soft_l1 on the same observable diagnostics."
+          }
+        },
+        {
+          "step": 9,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 4.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 15.876637443544398,
+          "candidate_cep50_m": 2.2902533433559378,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "loss_scale_m",
+                "value": 4.0
+              }
+            ],
+            "diagnostic_evidence": "Overall abs_residual q50=2.75m, q90=11.57m.",
+            "hypothesis": "Adjusting robust scale s=4.0m may better separate Gaussian core residuals from heavy-tail outliers.",
+            "rationale": "Aligning loss scale s=4.0m with observed residual dispersion improves M-estimator efficiency."
+          }
+        },
+        {
+          "step": 10,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 10.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 14.872383695828448,
+          "candidate_cep50_m": 3.337877498270118,
+          "accepted": false,
+          "reason": "Rejected: overall median error degraded beyond 10%.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "loss_scale_m",
+                "value": 10.0
+              }
+            ],
+            "diagnostic_evidence": "Overall abs_residual q50=2.75m, q90=11.57m.",
+            "hypothesis": "Adjusting robust scale s=10.0m may better separate Gaussian core residuals from heavy-tail outliers.",
+            "rationale": "Aligning loss scale s=10.0m with observed residual dispersion improves M-estimator efficiency."
+          }
+        }
+      ],
+      "holdout_id_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 6.150009005930028,
+        "median_error_m": 2.8341956383807263,
+        "cep50_m": 2.8341956383807263,
+        "cep90_m": 14.700515850876556,
+        "failure_rate_over_30m": 0.028645833333333332,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 18.317432705847143,
+        "mobile_detection": {
+          "precision": 0.9588235294117647,
+          "recall": 0.531810766721044,
+          "f1": 0.6841552990556138
+        }
+      },
+      "holdout_ood_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 18.84575035333812,
+        "median_error_m": 11.534832041153287,
+        "cep50_m": 11.534832041153287,
+        "cep90_m": 44.997100881377285,
+        "failure_rate_over_30m": 0.265625,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 25.485636260593008,
+        "mobile_detection": {
+          "precision": 0.7410207939508506,
+          "recall": 0.6394779771615008,
+          "f1": 0.6865148861646233
+        }
+      },
+      "conformal_uq_id": {
+        "normalized_coverage": 0.9453125,
+        "normalized_mean_radius_m": 13.258987882548581,
+        "raw_fisher_coverage": 0.765625
+      },
+      "conformal_uq_ood": {
+        "normalized_coverage": 0.71875,
+        "normalized_mean_radius_m": 28.98970792334173,
+        "raw_fisher_coverage": 0.5338541666666666
+      }
+    },
+    "coordinate": {
+      "policy": "coordinate",
+      "seed": null,
+      "budget": 10,
+      "evaluated_count": 10,
+      "accepted_count": 5,
+      "validation_curve_cep90": [
+        27.595153648436153,
+        18.370472709035678,
+        15.857878116139831,
+        15.857878116139831,
+        15.47412456028368,
+        15.285498555653142,
+        15.285498555653142,
+        15.285498555653142,
+        15.283608352113903,
+        15.283608352113903,
+        15.283608352113903
+      ],
+      "final_method": {
+        "loss_family": "huber",
+        "loss_scale_m": 6.0,
+        "init_strategy": "multistart_pca_reflect",
+        "bias_mode": "fixed_zero",
+        "bias_reg_lambda": 8.0,
+        "weight_mode": "temporal",
+        "soft_weight_floor": 0.05,
+        "irls_iterations": 14
+      },
+      "final_canonical_method": {
+        "loss_family": "huber",
+        "loss_scale_m": 6.0,
+        "init_strategy": "multistart_pca_reflect",
+        "bias_mode": "fixed_zero",
+        "bias_reg_lambda": null,
+        "weight_mode": "temporal",
+        "soft_weight_floor": 0.05,
+        "irls_iterations": 14
+      },
+      "final_validation_metrics": {
+        "n_trials": 288,
+        "mean_error_m": 5.668653004395278,
+        "median_error_m": 2.5245134744590354,
+        "cep50_m": 2.5245134744590354,
+        "cep90_m": 15.283608352113903,
+        "failure_rate_over_30m": 0.020833333333333332,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 19.337083482519624,
+        "mobile_detection": {
+          "precision": 0.946969696969697,
+          "recall": 0.5230125523012552,
+          "f1": 0.6738544474393531
+        }
+      },
+      "steps": [
+        {
+          "step": 1,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 8.0,
+            "init_strategy": "centroid",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "uniform",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 18.370472709035678,
+          "candidate_cep50_m": 3.142580983420411,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 18.370472709035678,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-baseline-val",
+            "changes": [
+              {
+                "field": "loss_family",
+                "value": "huber"
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 1 inspecting incumbent CEP90=27.5952m.",
+            "hypothesis": "Round-robin coordinate move loss_family=huber from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 2,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 8.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "uniform",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 15.857878116139831,
+          "candidate_cep50_m": 3.027845069184876,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 15.857878116139831,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-coordinate-0-1",
+            "changes": [
+              {
+                "field": "init_strategy",
+                "value": "multistart_pca_reflect"
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 2 inspecting incumbent CEP90=18.3705m.",
+            "hypothesis": "Round-robin coordinate move init_strategy=multistart_pca_reflect from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 3,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 8.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "uniform",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 16.65321101078225,
+          "candidate_cep50_m": 3.118256945516054,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.857878116139831,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-coordinate-0-2",
+            "changes": [
+              {
+                "field": "bias_mode",
+                "value": "joint_tikhonov"
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 3 inspecting incumbent CEP90=15.8579m.",
+            "hypothesis": "Round-robin coordinate move bias_mode=joint_tikhonov from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 4,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 8.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 15.47412456028368,
+          "candidate_cep50_m": 2.934573659366597,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 15.47412456028368,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-coordinate-0-2",
+            "changes": [
+              {
+                "field": "weight_mode",
+                "value": "temporal"
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 4 inspecting incumbent CEP90=15.8579m.",
+            "hypothesis": "Round-robin coordinate move weight_mode=temporal from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 5,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 15.285498555653142,
+          "candidate_cep50_m": 2.5245134744590354,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-coordinate-0-4",
+            "changes": [
+              {
+                "field": "loss_scale_m",
+                "value": 6.0
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 5 inspecting incumbent CEP90=15.4741m.",
+            "hypothesis": "Round-robin coordinate move loss_scale_m=6.0 from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 6,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.02,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 15.288025568652321,
+          "candidate_cep50_m": 2.5177321596588342,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "soft_weight_floor",
+                "value": 0.02
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 6 inspecting incumbent CEP90=15.2855m.",
+            "hypothesis": "Round-robin coordinate move soft_weight_floor=0.02 from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 7,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.15,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 15.996937812586415,
+          "candidate_cep50_m": 2.583735658561306,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.285498555653142,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "soft_weight_floor",
+                "value": 0.15
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 7 inspecting incumbent CEP90=15.2855m.",
+            "hypothesis": "Round-robin coordinate move soft_weight_floor=0.15 from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 8,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 14
+          },
+          "candidate_cep90_m": 15.283608352113903,
+          "candidate_cep50_m": 2.5245134744590354,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 15.283608352113903,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-diagnostic-0-3",
+            "changes": [
+              {
+                "field": "irls_iterations",
+                "value": 14
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 8 inspecting incumbent CEP90=15.2855m.",
+            "hypothesis": "Round-robin coordinate move irls_iterations=14 from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 9,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 14
+          },
+          "candidate_cep90_m": 18.200924517828827,
+          "candidate_cep50_m": 2.0610675460225005,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.283608352113903,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-coordinate-0-8",
+            "changes": [
+              {
+                "field": "loss_family",
+                "value": "cauchy"
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 9 inspecting incumbent CEP90=15.2836m.",
+            "hypothesis": "Round-robin coordinate move loss_family=cauchy from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        },
+        {
+          "step": 10,
+          "candidate_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "geometric_median",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 14
+          },
+          "candidate_cep90_m": 17.59312589409383,
+          "candidate_cep50_m": 2.7245414736097717,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 15.283608352113903,
+          "proposal": {
+            "action": "propose",
+            "parent_experiment_id": "bench-coordinate-0-8",
+            "changes": [
+              {
+                "field": "init_strategy",
+                "value": "geometric_median"
+              }
+            ],
+            "diagnostic_evidence": "Cyclic coordinate step 10 inspecting incumbent CEP90=15.2836m.",
+            "hypothesis": "Round-robin coordinate move init_strategy=geometric_median from current best may reduce validation CEP90.",
+            "rationale": "Deterministic cyclic (round-robin) one-factor-at-a-time coordinate baseline under equal budget."
+          }
+        }
+      ],
+      "holdout_id_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 6.149800337996346,
+        "median_error_m": 2.8341956383807263,
+        "cep50_m": 2.8341956383807263,
+        "cep90_m": 14.701141119021079,
+        "failure_rate_over_30m": 0.028645833333333332,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 19.994956432280258,
+        "mobile_detection": {
+          "precision": 0.9588235294117647,
+          "recall": 0.531810766721044,
+          "f1": 0.6841552990556138
+        }
+      },
+      "holdout_ood_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 18.8561691272844,
+        "median_error_m": 11.56248610316037,
+        "cep50_m": 11.56248610316037,
+        "cep90_m": 44.9970608846801,
+        "failure_rate_over_30m": 0.265625,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 29.50701205185169,
+        "mobile_detection": {
+          "precision": 0.7410207939508506,
+          "recall": 0.6394779771615008,
+          "f1": 0.6865148861646233
+        }
+      },
+      "conformal_uq_id": {
+        "normalized_coverage": 0.9453125,
+        "normalized_mean_radius_m": 13.258290859182452,
+        "raw_fisher_coverage": 0.765625
+      },
+      "conformal_uq_ood": {
+        "normalized_coverage": 0.71875,
+        "normalized_mean_radius_m": 28.988150421669502,
+        "raw_fisher_coverage": 0.53125
+      }
+    },
+    "random": {
+      "policy": "random",
+      "budget": 10,
+      "n_seeds": 10,
+      "seeds": [
+        88001,
+        88002,
+        88003,
+        88004,
+        88005,
+        88006,
+        88007,
+        88008,
+        88009,
+        88010
+      ],
+      "canonical_search_space_size": 12390,
+      "validation_curve_median": [
+        27.595153648436153,
+        22.330119415546463,
+        20.332407731755943,
+        13.039412528206427,
+        8.893868119035119,
+        8.893868119035119,
+        8.893868119035119,
+        8.893868119035119,
+        8.24309858031361,
+        7.899055183746328,
+        7.899055183746328
+      ],
+      "validation_curve_q25": [
+        27.595153648436153,
+        16.30171816306589,
+        14.714191128855381,
+        8.034623856124739,
+        6.642587191890878,
+        6.642587191890878,
+        6.642587191890878,
+        6.642587191890878,
+        6.642587191890878,
+        6.499118602825941,
+        6.499118602825941
+      ],
+      "validation_curve_q75": [
+        27.595153648436153,
+        22.611507955467683,
+        22.520534663342907,
+        21.433542459999224,
+        14.027117368707135,
+        14.027117368707135,
+        14.027117368707135,
+        14.027117368707135,
+        10.693058749192264,
+        10.693058749192264,
+        10.693058749192264
+      ],
+      "validation_cep90_stats": {
+        "mean": 10.352300324103236,
+        "std": 5.5208361513015545,
+        "median": 7.899055183746328,
+        "q25": 6.499118602825941,
+        "q75": 10.693058749192264,
+        "min": 5.944170264376515,
+        "max": 22.432398301894484
+      },
+      "holdout_id_cep90_stats": {
+        "mean": 10.989482659812841,
+        "std": 5.606020324217722,
+        "median": 9.299092440353913,
+        "min": 5.2589036752935945,
+        "max": 22.44895123622585
+      },
+      "holdout_ood_cep90_stats": {
+        "mean": 33.38837933236112,
+        "std": 5.042906584924945,
+        "median": 32.39326473485215,
+        "min": 27.967446425317608,
+        "max": 43.34165635900029
+      },
+      "holdout_id_failure_mean": 0.026041666666666668,
+      "holdout_ood_failure_mean": 0.1421875,
+      "median_seed_index": 5,
+      "median_seed": 88006,
+      "median_seed_method": {
+        "loss_family": "huber",
+        "loss_scale_m": 6.0,
+        "init_strategy": "multistart_pca_reflect",
+        "bias_mode": "joint_tikhonov",
+        "bias_reg_lambda": 25.0,
+        "weight_mode": "metadata_temporal",
+        "soft_weight_floor": 0.05,
+        "irls_iterations": 14
+      },
+      "runs": [
+        {
+          "seed": 88001,
+          "final_method": {
+            "loss_family": "welsch",
+            "loss_scale_m": 6.0,
+            "init_strategy": "geometric_median",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 0.5,
+            "weight_mode": "metadata_temporal",
+            "soft_weight_floor": 0.02,
+            "irls_iterations": 14
+          },
+          "accepted_count": 1,
+          "val_cep90_m": 22.432398301894484,
+          "id_cep90_m": 22.44895123622585,
+          "ood_cep90_m": 43.34165635900029,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            22.432398301894484,
+            22.432398301894484,
+            22.432398301894484,
+            22.432398301894484,
+            22.432398301894484,
+            22.432398301894484,
+            22.432398301894484,
+            22.432398301894484,
+            22.432398301894484,
+            22.432398301894484
+          ]
+        },
+        {
+          "seed": 88002,
+          "final_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 10.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 25.0,
+            "weight_mode": "metadata_temporal",
+            "soft_weight_floor": 0.02,
+            "irls_iterations": 10
+          },
+          "accepted_count": 2,
+          "val_cep90_m": 7.519422989781642,
+          "id_cep90_m": 6.629450617071017,
+          "ood_cep90_m": 32.86349849748143,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            22.22784052919844,
+            22.22784052919844,
+            7.519422989781642,
+            7.519422989781642,
+            7.519422989781642,
+            7.519422989781642,
+            7.519422989781642,
+            7.519422989781642,
+            7.519422989781642,
+            7.519422989781642
+          ]
+        },
+        {
+          "seed": 88003,
+          "final_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 4.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 0.5,
+            "weight_mode": "metadata_temporal",
+            "soft_weight_floor": 0.15,
+            "irls_iterations": 6
+          },
+          "accepted_count": 2,
+          "val_cep90_m": 19.311851522719383,
+          "id_cep90_m": 18.23359744618722,
+          "ood_cep90_m": 42.41620652944557,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            23.81306915501724,
+            23.81306915501724,
+            23.81306915501724,
+            23.81306915501724,
+            23.81306915501724,
+            23.81306915501724,
+            23.81306915501724,
+            23.81306915501724,
+            23.81306915501724,
+            19.311851522719383
+          ]
+        },
+        {
+          "seed": 88004,
+          "final_method": {
+            "loss_family": "welsch",
+            "loss_scale_m": 10.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 25.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.15,
+            "irls_iterations": 14
+          },
+          "accepted_count": 2,
+          "val_cep90_m": 5.944170264376515,
+          "id_cep90_m": 5.413555652939797,
+          "ood_cep90_m": 32.792408451887425,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            22.549913450492383,
+            22.549913450492383,
+            22.549913450492383,
+            5.944170264376515,
+            5.944170264376515,
+            5.944170264376515,
+            5.944170264376515,
+            5.944170264376515,
+            5.944170264376515,
+            5.944170264376515
+          ]
+        },
+        {
+          "seed": 88005,
+          "final_method": {
+            "loss_family": "welsch",
+            "loss_scale_m": 10.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 2.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 6
+          },
+          "accepted_count": 2,
+          "val_cep90_m": 9.580226455154031,
+          "id_cep90_m": 15.073138500648529,
+          "ood_cep90_m": 29.633472197701956,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            22.632039457126115,
+            22.632039457126115,
+            9.580226455154031,
+            9.580226455154031,
+            9.580226455154031,
+            9.580226455154031,
+            9.580226455154031,
+            9.580226455154031,
+            9.580226455154031,
+            9.580226455154031
+          ]
+        },
+        {
+          "seed": 88006,
+          "final_method": {
+            "loss_family": "huber",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 25.0,
+            "weight_mode": "metadata_temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 14
+          },
+          "accepted_count": 2,
+          "val_cep90_m": 8.278687377711014,
+          "id_cep90_m": 8.609299547214455,
+          "ood_cep90_m": 31.994121017816877,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            15.014822209207844,
+            15.014822209207844,
+            15.014822209207844,
+            15.014822209207844,
+            15.014822209207844,
+            15.014822209207844,
+            15.014822209207844,
+            8.278687377711014,
+            8.278687377711014,
+            8.278687377711014
+          ]
+        },
+        {
+          "seed": 88007,
+          "final_method": {
+            "loss_family": "welsch",
+            "loss_scale_m": 8.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 25.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 6
+          },
+          "accepted_count": 3,
+          "val_cep90_m": 6.096386256074427,
+          "id_cep90_m": 5.2589036752935945,
+          "ood_cep90_m": 33.507991197431345,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            9.420355597998066,
+            8.498193011593875,
+            6.096386256074427,
+            6.096386256074427,
+            6.096386256074427,
+            6.096386256074427,
+            6.096386256074427,
+            6.096386256074427,
+            6.096386256074427,
+            6.096386256074427
+          ]
+        },
+        {
+          "seed": 88008,
+          "final_method": {
+            "loss_family": "tukey",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "metadata_temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 6
+          },
+          "accepted_count": 2,
+          "val_cep90_m": 6.350308592593957,
+          "id_cep90_m": 6.186824940117357,
+          "ood_cep90_m": 30.00951699707752,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            27.595153648436153,
+            14.613980768737893,
+            6.350308592593957,
+            6.350308592593957,
+            6.350308592593957,
+            6.350308592593957,
+            6.350308592593957,
+            6.350308592593957,
+            6.350308592593957,
+            6.350308592593957
+          ]
+        },
+        {
+          "seed": 88009,
+          "final_method": {
+            "loss_family": "welsch",
+            "loss_scale_m": 12.0,
+            "init_strategy": "centroid",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "soft_adaptive",
+            "soft_weight_floor": 0.02,
+            "irls_iterations": 6
+          },
+          "accepted_count": 1,
+          "val_cep90_m": 11.064002847205009,
+          "id_cep90_m": 12.052219648937228,
+          "ood_cep90_m": 29.357475650451136,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            11.064002847205009,
+            11.064002847205009,
+            11.064002847205009,
+            11.064002847205009,
+            11.064002847205009,
+            11.064002847205009,
+            11.064002847205009,
+            11.064002847205009,
+            11.064002847205009,
+            11.064002847205009
+          ]
+        },
+        {
+          "seed": 88010,
+          "final_method": {
+            "loss_family": "tukey",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 2.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.02,
+            "irls_iterations": 14
+          },
+          "accepted_count": 4,
+          "val_cep90_m": 6.945548633521893,
+          "id_cep90_m": 9.988885333493371,
+          "ood_cep90_m": 27.967446425317608,
+          "validation_curve_cep90": [
+            27.595153648436153,
+            20.162406024640028,
+            18.436974934313444,
+            18.436974934313444,
+            8.207509782916205,
+            8.207509782916205,
+            8.207509782916205,
+            8.207509782916205,
+            8.207509782916205,
+            6.945548633521893,
+            6.945548633521893
+          ]
+        }
+      ]
+    },
+    "api": {
+      "policy": "api",
+      "source_run_id": "deepseek-final-20261212",
+      "budget": 10,
+      "evaluated_count": 9,
+      "accepted_count": 5,
+      "stopped_early": true,
+      "validation_curve_cep90": [
+        27.595153648436153,
+        21.456310534978396,
+        13.122760039063879,
+        7.207414435586631,
+        6.202466667086858,
+        6.065783042071661,
+        6.065783042071661,
+        6.065783042071661,
+        6.065783042071661,
+        6.065783042071661,
+        6.065783042071661
+      ],
+      "final_method": {
+        "loss_family": "cauchy",
+        "loss_scale_m": 4.0,
+        "init_strategy": "multistart_pca_reflect",
+        "bias_mode": "joint_tikhonov",
+        "bias_reg_lambda": 8.0,
+        "weight_mode": "temporal",
+        "soft_weight_floor": 0.05,
+        "irls_iterations": 14
+      },
+      "final_canonical_method": {
+        "loss_family": "cauchy",
+        "loss_scale_m": 4.0,
+        "init_strategy": "multistart_pca_reflect",
+        "bias_mode": "joint_tikhonov",
+        "bias_reg_lambda": 8.0,
+        "weight_mode": "temporal",
+        "soft_weight_floor": 0.05,
+        "irls_iterations": 14
+      },
+      "final_validation_metrics": {
+        "n_trials": 288,
+        "mean_error_m": 3.5726576420657037,
+        "median_error_m": 2.3462372880779636,
+        "cep50_m": 2.3462372880779636,
+        "cep90_m": 6.065783042071661,
+        "failure_rate_over_30m": 0.017361111111111112,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 50.54921719417709,
+        "mobile_detection": {
+          "precision": 0.6381118881118881,
+          "recall": 0.7635983263598326,
+          "f1": 0.6952380952380952
+        }
+      },
+      "cost_accounting": {
+        "models": [
+          "deepseek-chat"
+        ],
+        "total_api_calls": 11,
+        "total_validation_retries": 1,
+        "first_attempt_valid_rate": 0.9,
+        "prompt_tokens": 56884,
+        "completion_tokens": 2762,
+        "cached_tokens": 12672,
+        "total_tokens": 59646,
+        "total_api_seconds": 30.7718,
+        "mean_prompt_chars": 11255.2,
+        "max_prompt_chars": 14125
+      },
+      "steps": [
+        {
+          "step": 1,
+          "iteration_index": 1,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 8.0,
+            "init_strategy": "centroid",
+            "bias_mode": "fixed_zero",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "uniform",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 21.456310534978396,
+          "candidate_cep50_m": 2.443662892450657,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 21.456310534978396
+        },
+        {
+          "step": 2,
+          "iteration_index": 2,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 8.0,
+            "init_strategy": "centroid",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "uniform",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 13.122760039063879,
+          "candidate_cep50_m": 2.517446548890069,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 13.122760039063879
+        },
+        {
+          "step": 3,
+          "iteration_index": 3,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "uniform",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 7.207414435586631,
+          "candidate_cep50_m": 2.366708259411693,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 7.207414435586631
+        },
+        {
+          "step": 4,
+          "iteration_index": 4,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 10
+          },
+          "candidate_cep90_m": 6.202466667086858,
+          "candidate_cep50_m": 2.2283998627546584,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 6.202466667086858
+        },
+        {
+          "step": 5,
+          "iteration_index": 5,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 4.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 14
+          },
+          "candidate_cep90_m": 6.065783042071661,
+          "candidate_cep50_m": 2.3462372880779636,
+          "accepted": true,
+          "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+          "best_cep90_m": 6.065783042071661
+        },
+        {
+          "step": 6,
+          "iteration_index": 6,
+          "candidate_method": {
+            "loss_family": "tukey",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 14
+          },
+          "candidate_cep90_m": 6.351916082388454,
+          "candidate_cep50_m": 2.061890084481166,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 6.065783042071661
+        },
+        {
+          "step": 7,
+          "iteration_index": 7,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 4.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 8.0,
+            "weight_mode": "soft_adaptive",
+            "soft_weight_floor": 0.15,
+            "irls_iterations": 14
+          },
+          "candidate_cep90_m": 7.221513251666351,
+          "candidate_cep50_m": 2.4448515092675844,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 6.065783042071661
+        },
+        {
+          "step": 8,
+          "iteration_index": 8,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 2.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 14
+          },
+          "candidate_cep90_m": 8.46726985349904,
+          "candidate_cep50_m": 2.3148686058948806,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 6.065783042071661
+        },
+        {
+          "step": 9,
+          "iteration_index": 9,
+          "candidate_method": {
+            "loss_family": "cauchy",
+            "loss_scale_m": 6.0,
+            "init_strategy": "multistart_pca_reflect",
+            "bias_mode": "joint_tikhonov",
+            "bias_reg_lambda": 25.0,
+            "weight_mode": "temporal",
+            "soft_weight_floor": 0.05,
+            "irls_iterations": 14
+          },
+          "candidate_cep90_m": 6.234312442969496,
+          "candidate_cep50_m": 2.106856958414883,
+          "accepted": false,
+          "reason": "Rejected: validation CEP90 did not strictly improve.",
+          "best_cep90_m": 6.065783042071661
+        }
+      ],
+      "holdout_id_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 3.517029584169409,
+        "median_error_m": 2.286267222512988,
+        "cep50_m": 2.286267222512988,
+        "cep90_m": 5.66645256065659,
+        "failure_rate_over_30m": 0.013020833333333334,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 50.81856217151426,
+        "mobile_detection": {
+          "precision": 0.5833333333333334,
+          "recall": 0.765089722675367,
+          "f1": 0.6619618913196896
+        }
+      },
+      "holdout_ood_metrics": {
+        "n_trials": 384,
+        "mean_error_m": 11.350092685687507,
+        "median_error_m": 6.632853537264965,
+        "cep50_m": 6.632853537264965,
+        "cep90_m": 31.346750238487285,
+        "failure_rate_over_30m": 0.11458333333333333,
+        "convergence_rate": 1.0,
+        "mean_runtime_ms": 63.74547449210392,
+        "mobile_detection": {
+          "precision": 0.41288191577208916,
+          "recall": 0.8156606851549756,
+          "f1": 0.5482456140350876
+        }
+      },
+      "conformal_uq_id": {
+        "normalized_coverage": 0.9375,
+        "normalized_mean_radius_m": 6.650817755689007,
+        "raw_fisher_coverage": 0.7760416666666666
+      },
+      "conformal_uq_ood": {
+        "normalized_coverage": 0.734375,
+        "normalized_mean_radius_m": 13.699320826348307,
+        "raw_fisher_coverage": 0.5885416666666666
+      }
+    }
+  },
+  "pairwise_stratified_bootstrap": {
+    "api_vs_diagnostic_id": {
+      "comparison": "candidate_minus_baseline",
+      "method": "stratified_paired_percentile_bootstrap",
+      "n_pairs": 384,
+      "n_strata": 6,
+      "stratum_sizes": {
+        "calibration_15": 64,
+        "clean_15": 64,
+        "clustered_20": 64,
+        "collinear_15": 64,
+        "helper_drift_15": 64,
+        "nlos_10": 64
+      },
+      "seed": 94001,
+      "repeats": 2000,
+      "bootstrap_scope": "stratified paired bootstrap preserving scenario counts; conditional on fixed scenario suite",
+      "cep90_m": {
+        "point_estimate": -9.034063290219965,
+        "ci95": [
+          -11.233935540542221,
+          -7.118178113425557
+        ]
+      },
+      "failure_rate_over_30m": {
+        "point_estimate": -0.015624999999999998,
+        "ci95": [
+          -0.033854166666666664,
+          0.0
+        ]
+      },
+      "median_error_m": {
+        "point_estimate": -0.5479284158677382,
+        "ci95": [
+          -0.7989241773271207,
+          -0.3007853098826639
+        ]
+      },
+      "mean_error_m": {
+        "point_estimate": -2.632979421760619,
+        "ci95": [
+          -3.543060559520426,
+          -1.8967393717878083
+        ]
+      }
+    },
+    "api_vs_diagnostic_ood": {
+      "comparison": "candidate_minus_baseline",
+      "method": "stratified_paired_percentile_bootstrap",
+      "n_pairs": 384,
+      "n_strata": 6,
+      "stratum_sizes": {
+        "ood_clustered_extreme_14": 64,
+        "ood_collinear_bias_15": 64,
+        "ood_collinear_harsh_10": 64,
+        "ood_compound_all_12": 64,
+        "ood_neg_bias_12": 64,
+        "ood_sparse_nlos_8": 64
+      },
+      "seed": 94101,
+      "repeats": 2000,
+      "bootstrap_scope": "stratified paired bootstrap preserving scenario counts; conditional on fixed scenario suite",
+      "cep90_m": {
+        "point_estimate": -13.65035064289,
+        "ci95": [
+          -16.889954625127196,
+          -10.115398297001821
+        ]
+      },
+      "failure_rate_over_30m": {
+        "point_estimate": -0.15104166666666669,
+        "ci95": [
+          -0.18229166666666669,
+          -0.11979166666666669
+        ]
+      },
+      "median_error_m": {
+        "point_estimate": -4.901978503888322,
+        "ci95": [
+          -6.632593437553423,
+          -3.8169978174960137
+        ]
+      },
+      "mean_error_m": {
+        "point_estimate": -7.495657667650612,
+        "ci95": [
+          -8.806499708245731,
+          -6.305192101579964
+        ]
+      }
+    },
+    "api_vs_coordinate_id": {
+      "comparison": "candidate_minus_baseline",
+      "method": "stratified_paired_percentile_bootstrap",
+      "n_pairs": 384,
+      "n_strata": 6,
+      "stratum_sizes": {
+        "calibration_15": 64,
+        "clean_15": 64,
+        "clustered_20": 64,
+        "collinear_15": 64,
+        "helper_drift_15": 64,
+        "nlos_10": 64
+      },
+      "seed": 94002,
+      "repeats": 2000,
+      "bootstrap_scope": "stratified paired bootstrap preserving scenario counts; conditional on fixed scenario suite",
+      "cep90_m": {
+        "point_estimate": -9.03468855836449,
+        "ci95": [
+          -11.07067231288609,
+          -7.099150699543688
+        ]
+      },
+      "failure_rate_over_30m": {
+        "point_estimate": -0.015624999999999998,
+        "ci95": [
+          -0.033854166666666664,
+          0.0
+        ]
+      },
+      "median_error_m": {
+        "point_estimate": -0.5479284158677382,
+        "ci95": [
+          -0.7999684767631519,
+          -0.30353673408092957
+        ]
+      },
+      "mean_error_m": {
+        "point_estimate": -2.6327707538269376,
+        "ci95": [
+          -3.515975753597264,
+          -1.8311836445263259
+        ]
+      }
+    },
+    "api_vs_coordinate_ood": {
+      "comparison": "candidate_minus_baseline",
+      "method": "stratified_paired_percentile_bootstrap",
+      "n_pairs": 384,
+      "n_strata": 6,
+      "stratum_sizes": {
+        "ood_clustered_extreme_14": 64,
+        "ood_collinear_bias_15": 64,
+        "ood_collinear_harsh_10": 64,
+        "ood_compound_all_12": 64,
+        "ood_neg_bias_12": 64,
+        "ood_sparse_nlos_8": 64
+      },
+      "seed": 94102,
+      "repeats": 2000,
+      "bootstrap_scope": "stratified paired bootstrap preserving scenario counts; conditional on fixed scenario suite",
+      "cep90_m": {
+        "point_estimate": -13.650310646192818,
+        "ci95": [
+          -16.914465957893622,
+          -9.865092567310871
+        ]
+      },
+      "failure_rate_over_30m": {
+        "point_estimate": -0.15104166666666669,
+        "ci95": [
+          -0.18489583333333331,
+          -0.11979166666666666
+        ]
+      },
+      "median_error_m": {
+        "point_estimate": -4.929632565895406,
+        "ci95": [
+          -6.565487384933583,
+          -3.7876531915171743
+        ]
+      },
+      "mean_error_m": {
+        "point_estimate": -7.506076441596893,
+        "ci95": [
+          -8.788932153780435,
+          -6.235181538622811
+        ]
+      }
+    },
+    "api_vs_random_median_seed_id": {
+      "comparison": "candidate_minus_baseline",
+      "method": "stratified_paired_percentile_bootstrap",
+      "n_pairs": 384,
+      "n_strata": 6,
+      "stratum_sizes": {
+        "calibration_15": 64,
+        "clean_15": 64,
+        "clustered_20": 64,
+        "collinear_15": 64,
+        "helper_drift_15": 64,
+        "nlos_10": 64
+      },
+      "seed": 94003,
+      "repeats": 2000,
+      "bootstrap_scope": "stratified paired bootstrap preserving scenario counts; conditional on fixed scenario suite",
+      "cep90_m": {
+        "point_estimate": -2.942846986557865,
+        "ci95": [
+          -4.813799586352759,
+          -1.790497069843777
+        ]
+      },
+      "failure_rate_over_30m": {
+        "point_estimate": -0.010416666666666666,
+        "ci95": [
+          -0.0234375,
+          0.002604166666666668
+        ]
+      },
+      "median_error_m": {
+        "point_estimate": -0.5226373815907954,
+        "ci95": [
+          -0.7743768185022126,
+          -0.26951480337840594
+        ]
+      },
+      "mean_error_m": {
+        "point_estimate": -1.3029395291725532,
+        "ci95": [
+          -2.0350893995361323,
+          -0.6629856026282113
+        ]
+      }
+    },
+    "api_vs_random_median_seed_ood": {
+      "comparison": "candidate_minus_baseline",
+      "method": "stratified_paired_percentile_bootstrap",
+      "n_pairs": 384,
+      "n_strata": 6,
+      "stratum_sizes": {
+        "ood_clustered_extreme_14": 64,
+        "ood_collinear_bias_15": 64,
+        "ood_collinear_harsh_10": 64,
+        "ood_compound_all_12": 64,
+        "ood_neg_bias_12": 64,
+        "ood_sparse_nlos_8": 64
+      },
+      "seed": 94103,
+      "repeats": 2000,
+      "bootstrap_scope": "stratified paired bootstrap preserving scenario counts; conditional on fixed scenario suite",
+      "cep90_m": {
+        "point_estimate": -0.6473707793295915,
+        "ci95": [
+          -3.8127844211056825,
+          2.806817683055345
+        ]
+      },
+      "failure_rate_over_30m": {
+        "point_estimate": -0.0026041666666666713,
+        "ci95": [
+          -0.02864583333333333,
+          0.0234375
+        ]
+      },
+      "median_error_m": {
+        "point_estimate": -0.3628313574879618,
+        "ci95": [
+          -1.7356478333087424,
+          0.17203055063780323
+        ]
+      },
+      "mean_error_m": {
+        "point_estimate": -0.9524006442077617,
+        "ci95": [
+          -1.9459349472808827,
+          0.05332476858305278
+        ]
+      }
+    }
+  }
+}

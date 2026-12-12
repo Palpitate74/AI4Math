@@ -1,0 +1,61 @@
+{
+  "timestamp_utc": "2026-12-12T11:04:17.652611+00:00",
+  "iteration_id": "iteration-10-d8efb491549d4a06a706be0bd5150c50",
+  "iteration_index": 10,
+  "policy": "api",
+  "status": "stopped",
+  "input_best_experiment_id": "val-agent-5-cauchy-270cc507",
+  "parent_experiment_id": null,
+  "candidate_experiment_id": null,
+  "proposal": {
+    "action": "stop",
+    "parent_experiment_id": null,
+    "changes": [],
+    "diagnostic_evidence": "Best val-agent-5 CEP90=6.066, CEP50=2.346, fail=1.74%, conv=1.0. Iterations 6-9 (tukey, soft_adaptive, lambda 2/25) all failed to beat it; slice_5 CEP90=29.5 dominated by aspect_ratio 14.4/ambiguity 0.44 already handled by multistart_pca_reflect.",
+    "hypothesis": "Remaining CEP90 tail is driven by slice_5 mirror ambiguity and heavy positive range outliers already addressed by cauchy+multistart+temporal; further allowlisted perturbations (loss scale, bias lambda, weight mode) yield no strict CEP90 improvement.",
+    "rationale": "Budget exhausted (9/10 evaluated) with 4 consecutive rejected variants around the current best; the loss/init/bias/weight configuration is at a local optimum and no allowlisted single/double field change is expected to strictly reduce validation CEP90 without regressing median or guardrail."
+  },
+  "candidate_method": null,
+  "candidate_canonical": null,
+  "decision": {
+    "accepted": false,
+    "reason": "Stopped cleanly by agent after sufficient evaluations.",
+    "current_metrics": {
+      "n_trials": 288.0,
+      "mean_error_m": 3.572658,
+      "median_error_m": 2.346237,
+      "cep50_m": 2.346237,
+      "cep90_m": 6.065783,
+      "failure_rate_over_30m": 0.017361,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 50.549217
+    }
+  },
+  "model_traces": [
+    {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "response_id": "99a40415-dc34-4d06-93af-33f5484ce5b0",
+      "prompt_version": "capstone-v1.0",
+      "prompt_chars": 14125,
+      "raw_response": "{\"action\": \"stop\", \"parent_experiment_id\": null, \"changes\": [], \"diagnostic_evidence\": \"Best val-agent-5 CEP90=6.066, CEP50=2.346, fail=1.74%, conv=1.0. Iterations 6-9 (tukey, soft_adaptive, lambda 2/25) all failed to beat it; slice_5 CEP90=29.5 dominated by aspect_ratio 14.4/ambiguity 0.44 already handled by multistart_pca_reflect.\", \"hypothesis\": \"Remaining CEP90 tail is driven by slice_5 mirror ambiguity and heavy positive range outliers already addressed by cauchy+multistart+temporal; further allowlisted perturbations (loss scale, bias lambda, weight mode) yield no strict CEP90 improvement.\", \"rationale\": \"Budget exhausted (9/10 evaluated) with 4 consecutive rejected variants around the current best; the loss/init/bias/weight configuration is at a local optimum and no allowlisted single/double field change is expected to strictly reduce validation CEP90 without regressing median or guardrail.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 6155,
+        "completion_tokens": 246,
+        "total_tokens": 6401,
+        "cached_tokens": 768
+      },
+      "inference_seconds": 2.8165,
+      "attempt": 1
+    }
+  ],
+  "proposal_attempts": [
+    {
+      "attempt": 1,
+      "status": "valid",
+      "action": "stop"
+    }
+  ],
+  "error": null
+}

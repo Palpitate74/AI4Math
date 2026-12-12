@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "2026-12-12T11:02:52.691954+00:00",
+  "iteration_id": "iteration-4-8c3f0582d44842acb04d16df7e80a3b5",
+  "iteration_index": 4,
+  "policy": "api",
+  "status": "evaluated",
+  "input_best_experiment_id": "val-agent-3-cauchy-25cbf4d4",
+  "parent_experiment_id": "val-agent-3-cauchy-25cbf4d4",
+  "candidate_experiment_id": "val-agent-4-cauchy-659d0a59",
+  "proposal": {
+    "action": "propose",
+    "parent_experiment_id": "val-agent-3-cauchy-25cbf4d4",
+    "changes": [
+      {
+        "field": "weight_mode",
+        "value": "temporal"
+      },
+      {
+        "field": "soft_weight_floor",
+        "value": 0.05
+      }
+    ],
+    "diagnostic_evidence": "slice_5 cep90=32.93 with temporal_std_q90_over_q50=2.08 and multistart_ambiguity_rate=0.375; slice_3 temporal ratio=2.73; overall temporal_std_q90_over_q50=1.776",
+    "hypothesis": "Downweighting high repeated-range-variance beacons reduces slice_5 tail CEP90 and overall CEP90 without inflating median error or >30m failures.",
+    "rationale": "Residual tails persist in high-temporal-variance slices; temporal weighting suppresses noisy repeated ranges that drive redescending-loss local minima and reflection ambiguity in slice_5."
+  },
+  "candidate_method": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 6.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 8.0,
+    "weight_mode": "temporal",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 10
+  },
+  "candidate_canonical": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 6.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 8.0,
+    "weight_mode": "temporal",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 10
+  },
+  "decision": {
+    "accepted": true,
+    "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+    "best_experiment_id": "val-agent-3-cauchy-25cbf4d4",
+    "current_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 4.374493211689672,
+      "median_error_m": 2.366708259411693,
+      "cep50_m": 2.366708259411693,
+      "cep90_m": 7.207414435586631,
+      "failure_rate_over_30m": 0.027777777777777776,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 43.78015957953115,
+      "mobile_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "candidate_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 3.834015644918576,
+      "median_error_m": 2.2283998627546584,
+      "cep50_m": 2.2283998627546584,
+      "cep90_m": 6.202466667086858,
+      "failure_rate_over_30m": 0.024305555555555556,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 43.25268894083618,
+      "mobile_detection": {
+        "precision": 0.946969696969697,
+        "recall": 0.5230125523012552,
+        "f1": 0.6738544474393531
+      }
+    }
+  },
+  "model_traces": [
+    {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "response_id": "e2945889-d7f4-4256-ae06-f0d7d076644b",
+      "prompt_version": "capstone-v1.0",
+      "prompt_chars": 10009,
+      "raw_response": "{\"action\":\"propose\",\"parent_experiment_id\":\"val-agent-3-cauchy-25cbf4d4\",\"changes\":[{\"field\":\"weight_mode\",\"value\":\"temporal\"},{\"field\":\"soft_weight_floor\",\"value\":0.05}],\"diagnostic_evidence\":\"slice_5 cep90=32.93 with temporal_std_q90_over_q50=2.08 and multistart_ambiguity_rate=0.375; slice_3 temporal ratio=2.73; overall temporal_std_q90_over_q50=1.776\",\"hypothesis\":\"Downweighting high repeated-range-variance beacons reduces slice_5 tail CEP90 and overall CEP90 without inflating median error or >30m failures.\",\"rationale\":\"Residual tails persist in high-temporal-variance slices; temporal weighting suppresses noisy repeated ranges that drive redescending-loss local minima and reflection ambiguity in slice_5.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4746,
+        "completion_tokens": 195,
+        "total_tokens": 4941,
+        "cached_tokens": 768
+      },
+      "inference_seconds": 2.0252,
+      "attempt": 1
+    }
+  ],
+  "proposal_attempts": [
+    {
+      "attempt": 1,
+      "status": "valid",
+      "action": "propose"
+    }
+  ],
+  "error": null
+}

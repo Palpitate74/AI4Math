@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "2026-12-12T11:03:56.816079+00:00",
+  "iteration_id": "iteration-8-5472070bbcb44a80baf76bd82697b6d1",
+  "iteration_index": 8,
+  "policy": "api",
+  "status": "evaluated",
+  "input_best_experiment_id": "val-agent-5-cauchy-270cc507",
+  "parent_experiment_id": "val-agent-5-cauchy-270cc507",
+  "candidate_experiment_id": "val-agent-8-cauchy-0e0822c3",
+  "proposal": {
+    "action": "propose",
+    "parent_experiment_id": "val-agent-5-cauchy-270cc507",
+    "changes": [
+      {
+        "field": "loss_scale_m",
+        "value": 6.0
+      },
+      {
+        "field": "bias_reg_lambda",
+        "value": 2.0
+      }
+    ],
+    "diagnostic_evidence": "slice_5 dominates CEP90=29.53m with multistart_ambiguity_rate=0.4375, aspect_ratio_q90=14.38, reflection_selected_rate=0.54; slice_6 has residual_median=0.748 and mean_estimated_bias=2.58dBm with abs_resid_median/MAD=0.397.",
+    "hypothesis": "Loosening cauchy scale to 6m plus weaker bias regularization (lambda=2) will let the joint bias term absorb slice_6's +2.58dBm offset while reducing over-suppression of informative residuals, lowering overall CEP90 below 6.066m without raising slice_1 CEP90 above 2.185+0.25m.",
+    "rationale": "Current 4m cauchy scale with lambda=8 over-penalizes the large slice_6 bias (residual_median 0.748) and may over-downweight the high-aspect slice_5 geometry; a moderate scale and softer Tikhonov lets b track the global offset while keeping redescending robustness against slice_5's positive range outliers."
+  },
+  "candidate_method": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 6.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 2.0,
+    "weight_mode": "temporal",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 14
+  },
+  "candidate_canonical": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 6.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 2.0,
+    "weight_mode": "temporal",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 14
+  },
+  "decision": {
+    "accepted": false,
+    "reason": "Rejected: validation CEP90 did not strictly improve.",
+    "best_experiment_id": "val-agent-5-cauchy-270cc507",
+    "current_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 3.5726576420657037,
+      "median_error_m": 2.3462372880779636,
+      "cep50_m": 2.3462372880779636,
+      "cep90_m": 6.065783042071661,
+      "failure_rate_over_30m": 0.017361111111111112,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 50.54921719417709,
+      "mobile_detection": {
+        "precision": 0.6381118881118881,
+        "recall": 0.7635983263598326,
+        "f1": 0.6952380952380952
+      }
+    },
+    "candidate_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 4.577662698131852,
+      "median_error_m": 2.3148686058948806,
+      "cep50_m": 2.3148686058948806,
+      "cep90_m": 8.46726985349904,
+      "failure_rate_over_30m": 0.027777777777777776,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 48.84396543735016,
+      "mobile_detection": {
+        "precision": 0.946969696969697,
+        "recall": 0.5230125523012552,
+        "f1": 0.6738544474393531
+      }
+    }
+  },
+  "model_traces": [
+    {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "response_id": "946303bf-27bc-49e4-9777-5f46cac2b607",
+      "prompt_version": "capstone-v1.0",
+      "prompt_chars": 12787,
+      "raw_response": "{\"action\":\"propose\",\"parent_experiment_id\":\"val-agent-5-cauchy-270cc507\",\"changes\":[{\"field\":\"loss_scale_m\",\"value\":6.0},{\"field\":\"bias_reg_lambda\",\"value\":2.0}],\"diagnostic_evidence\":\"slice_5 dominates CEP90=29.53m with multistart_ambiguity_rate=0.4375, aspect_ratio_q90=14.38, reflection_selected_rate=0.54; slice_6 has residual_median=0.748 and mean_estimated_bias=2.58dBm with abs_resid_median/MAD=0.397.\",\"hypothesis\":\"Loosening cauchy scale to 6m plus weaker bias regularization (lambda=2) will let the joint bias term absorb slice_6's +2.58dBm offset while reducing over-suppression of informative residuals, lowering overall CEP90 below 6.066m without raising slice_1 CEP90 above 2.185+0.25m.\",\"rationale\":\"Current 4m cauchy scale with lambda=8 over-penalizes the large slice_6 bias (residual_median 0.748) and may over-downweight the high-aspect slice_5 geometry; a moderate scale and softer Tikhonov lets b track the global offset while keeping redescending robustness against slice_5's positive range outliers.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 5689,
+        "completion_tokens": 300,
+        "total_tokens": 5989,
+        "cached_tokens": 768
+      },
+      "inference_seconds": 1.6884,
+      "attempt": 1
+    }
+  ],
+  "proposal_attempts": [
+    {
+      "attempt": 1,
+      "status": "valid",
+      "action": "propose"
+    }
+  ],
+  "error": null
+}

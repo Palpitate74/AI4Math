@@ -15,6 +15,12 @@ __pycache__/
 .vscode/
 .idea/
 
-# Regenerable local output
+# Regenerable local output & runtime locks
 artifacts/figures/*.png
 artifacts/report/*.pdf
+**/.run.lock
+
+# Non-code local bundles & integration setup (never commit)
+deliverables/
+integration-setup/
+

@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "2026-12-12T11:02:23.540924+00:00",
+  "iteration_id": "iteration-2-c86a6cbe22984e9a8002a4ef65576bbd",
+  "iteration_index": 2,
+  "policy": "api",
+  "status": "evaluated",
+  "input_best_experiment_id": "val-agent-1-cauchy-06a9a734",
+  "parent_experiment_id": "val-agent-1-cauchy-06a9a734",
+  "candidate_experiment_id": "val-agent-2-cauchy-aebeed20",
+  "proposal": {
+    "action": "propose",
+    "parent_experiment_id": "val-agent-1-cauchy-06a9a734",
+    "changes": [
+      {
+        "field": "bias_mode",
+        "value": "joint_tikhonov"
+      },
+      {
+        "field": "bias_reg_lambda",
+        "value": 8.0
+      }
+    ],
+    "diagnostic_evidence": "slice_6 residual_median=7.98m, abs_residual_median_over_mad=1.34, raw_fisher_coverage_90=0.0625, cep50=15.88m; overall residual_median=0.0005 but slice_6 shows strong global scale/bias mismatch.",
+    "hypothesis": "Jointly estimating a global RSSI bias b with Tikhonov lambda=8 will shrink slice_6's residual median toward 0 and reduce its CEP90, lowering overall CEP90 below 21.46m without raising >30m failures.",
+    "rationale": "Slice_6's large positive residual median with near-zero skewness indicates a global range-scale offset rather than NLOS outliers; cauchy loss cannot absorb a systematic bias, so adding joint bias estimation targets this pathology directly."
+  },
+  "candidate_method": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 8.0,
+    "init_strategy": "centroid",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 8.0,
+    "weight_mode": "uniform",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 10
+  },
+  "candidate_canonical": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 8.0,
+    "init_strategy": "centroid",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 8.0,
+    "weight_mode": "uniform",
+    "soft_weight_floor": null,
+    "irls_iterations": 10
+  },
+  "decision": {
+    "accepted": true,
+    "reason": "Accepted: CEP90 strictly improved; median, failures, clean guardrail and convergence passed.",
+    "best_experiment_id": "val-agent-1-cauchy-06a9a734",
+    "current_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 8.207813046326125,
+      "median_error_m": 2.443662892450657,
+      "cep50_m": 2.443662892450657,
+      "cep90_m": 21.456310534978396,
+      "failure_rate_over_30m": 0.06597222222222222,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 4.801111086610238,
+      "mobile_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "candidate_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 5.882044258370977,
+      "median_error_m": 2.517446548890069,
+      "cep50_m": 2.517446548890069,
+      "cep90_m": 13.122760039063879,
+      "failure_rate_over_30m": 0.05555555555555555,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 7.37604446865387,
+      "mobile_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "model_traces": [
+    {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "response_id": "9fda0d11-721b-4be1-a39e-839767defe41",
+      "prompt_version": "capstone-v1.0",
+      "prompt_chars": 8488,
+      "raw_response": "{\"action\":\"propose\",\"parent_experiment_id\":\"val-agent-1-cauchy-06a9a734\",\"changes\":[{\"field\":\"bias_mode\",\"value\":\"joint_tikhonov\"},{\"field\":\"bias_reg_lambda\",\"value\":8.0}],\"diagnostic_evidence\":\"slice_6 residual_median=7.98m, abs_residual_median_over_mad=1.34, raw_fisher_coverage_90=0.0625, cep50=15.88m; overall residual_median=0.0005 but slice_6 shows strong global scale/bias mismatch.\",\"hypothesis\":\"Jointly estimating a global RSSI bias b with Tikhonov lambda=8 will shrink slice_6's residual median toward 0 and reduce its CEP90, lowering overall CEP90 below 21.46m without raising >30m failures.\",\"rationale\":\"Slice_6's large positive residual median with near-zero skewness indicates a global range-scale offset rather than NLOS outliers; cauchy loss cannot absorb a systematic bias, so adding joint bias estimation targets this pathology directly.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4232,
+        "completion_tokens": 237,
+        "total_tokens": 4469,
+        "cached_tokens": 768
+      },
+      "inference_seconds": 2.4741,
+      "attempt": 1
+    }
+  ],
+  "proposal_attempts": [
+    {
+      "attempt": 1,
+      "status": "valid",
+      "action": "propose"
+    }
+  ],
+  "error": null
+}

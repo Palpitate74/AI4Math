@@ -100,3 +100,50 @@ artifacts/midterm/<run-id>/
 ```
 
 这是合成静态二维研究，不是真实工业 BLE 验收，也未研究移动目标、楼层地图、真实设备异构或目标轨迹。真实部署需在授权、脱敏观测上重新标定并按官方协议复测。保留历史与失败证据，不上传密钥和个人位置，不为展示成绩删除不利结果。
+
+---
+
+## 结项迭代（`capstone-v1`）：零泄露数学研究智能体与完整验证
+
+在不修改任何既有中期源码、中期测试与中期证据（`artifacts/midterm/deepseek-midterm-20261116/`）的前提下，结项版本以分层隔离模块完成全面迭代，严格聚焦三大核心问题：**研究的数学问题是什么、用的哪个智能体框架、用到的数学方法与得到的实测数学结果是什么**。详尽协议与答辩材料见 [结项实验协议](docs/final_experiment_protocol.md) 与 [结项答辩讲稿](docs/final_presentation.md)。
+
+### 核心数学方法与智能体升级
+- **外加权 Tikhonov 正则化 M-估计与单调 MM/IRLS（`src/ble_agent/final_solvers.py`）**：统一最小化 $J(x,b)=\sum_i \alpha_i s^2 \rho(e_i(x,b)/s)+\frac{\lambda}{2}b^2$，支持 6 种归一化凸/重降损失（`nls`, `huber`, `soft_l1`, `cauchy`, `welsch`, `tukey`）、精确解析雅可比与单调回溯线搜索；
+- **PCA 主轴镜像多起点初始化（`multistart_pca_reflect`）**：显式构造并精修关于锚点 PCA 主轴的镜像解 $x_{\text{mirror}}=\hat{x}^*-2\langle \hat{x}^*-\mu, v_2\rangle v_2$，直接破解共线双峰局部极小；
+- **联合 RSSI 校准偏移反演与 Split Conformal UQ（`calibration_uq.py`）**：在 $(x,y,b)\in\mathbb{R}^3$ 联合估计全局偏移 $b$，并在调参零接触的独立校准集 `final_calibration` 上执行 Fisher 归一化 Split Conformal 90% 置信区校准；
+- **零泄露 LangGraph 研究智能体（`diagnostics.py`, `final_agent.py`, `final_graph.py`）**：彻底隐藏仿真潜参数与场景真名（匿名化为 `slice_1..slice_6`），仅暴露纯可观测数学统计量；平均 Prompt 体积由中期 `60.9 KiB`（`62,361` 字符）缩减 **82.0%** 至 `11.0 KiB`（`11,255` 字符）；支持树状分支回溯架构、1–2 字段协同提案、脱敏结构化重试反馈与主动早停。
+
+### 真实 DeepSeek 结项实测结果（`artifacts/final/deepseek-final-20261212/`）
+- **运行审计**：真实 `deepseek-chat`，预算 `B=10`，完成 `9` 轮有效候选评估 + 第 `10` 轮主动早停，**`5` 轮采纳、`0` 轮错误**，共 `11` 次 API 调用（仅 `1` 次 `NO_OP` 重试自纠正，首试通过率 `90.0%`），总计 `59,646` tokens、API 耗时 `30.77 s`；事前 `protocol/manifest.json` 固化四套零碰撞切分（`61001–61006` / `65001–65006` / `71001–71006` / `81001–81006`）。
+- **冻结最终配置**：`cauchy (s=4.0m)` + `multistart_pca_reflect` + `joint_tikhonov (lambda=8.0)` + `temporal (floor=0.05)` + `irls_iterations=14`。
+
+| 冻结 Holdout 对比（各 `n=384`） | ID CEP90 (m) | ID CEP50 (m) | ID >30m 失败率 | OOD CEP90 (m) | OOD CEP50 (m) | OOD >30m 失败率 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Midterm NLS（未改旧基线） | `21.5368` | `6.0847` | `5.73%` | `56.7707` | `18.7996` | `35.16%` |
+| Midterm Winner（Huber+T） | `16.9728` | `3.4430` | `5.47%` | `46.5873` | `12.7888` | `28.39%` |
+| **Capstone Selected（Agent 冻结）** | **`5.6665`** | **`2.2863`** | **`1.30%`** | **`31.3468`** | **`6.6329`** | **`11.46%`** |
+
+- **按场景分层配对 Bootstrap（2000 次重采样）**：相对 Midterm Winner，ID 上 $\Delta\text{CEP90}=-11.3063\,\text{m}\,[-13.4638, -9.0315]$、$\Delta\text{Fail}_{>30\text{m}}=-4.17\,\text{pp}\,[-5.99, -2.34]$；OOD 上 $\Delta\text{CEP90}=-15.2406\,\text{m}\,[-20.2012, -10.8376]$、$\Delta\text{Fail}_{>30\text{m}}=-16.93\,\text{pp}\,[-21.09, -13.02]$，全部严格不跨零（`collinear_15` CEP90 `48.40 → 16.55 m`，`calibration_15` `17.43 → 4.55 m`，反向负偏差 `ood_neg_bias_12` 失败率 `-70.31 pp`）。
+- **Split Conformal 90% 不确定度校准**：在 ID 上，未校准 Fisher 半径仅覆盖 `77.60%`；Fisher 归一化 Split Conformal 达到 **`93.75%`**（Wilson CI `[90.87%, 95.76%]`）且平均半径 **`6.65 m`**（较常数 Conformal `7.44 m` 收窄 `10.6%`，`clean_15` 仅 `3.12 m`）；在 OOD 偏移下较常数 Conformal 挽回 `+18.49 pp` 覆盖（`73.44%` vs `54.95%`），并诚实披露交换性破坏下的剩余缺口。
+- **等预算对照（`artifacts/final/benchmarks/final-benchmark-20261212-v2/`，空间 `12,390`，预算 `B=10`）**：LLM Agent（ID `5.67 m` / OOD `31.35 m`）显著优于零泄露规则诊断（ID `14.70 m`, OOD `45.00 m`）与轮询循环坐标搜索（ID `14.70 m`, OOD `45.00 m`；两者均困于 `huber + fixed_zero` 与 `(cauchy, joint_tikhonov)` 的非可分耦合势垒），并击败 10 种子随机搜索中的 **9/10**（验证）与 **8/10**（ID，中位 `9.30 m`, 范围 `[5.26, 22.45] m`，相对中位种子 ID 差 `-2.94 m [-4.81, -1.79]`；OOD 差 `-0.65 m [-3.81, +2.81]` 跨零）。
+
+### 结项入口与离线复现
+
+```bash
+# 全套单元测试（既有 153 项零回归 + 28 项结项新增 = 181 passed）
+.venv/bin/python -m pytest
+
+# 离线构建 5 张高 DPI 学术图表与结项中文 PDF（不联网、不读取 .env.local）
+.venv/bin/python scripts/build_final_report.py \
+  --run-id deepseek-final-20261212 \
+  --benchmark-id final-benchmark-20261212-v2
+
+# 新建真实 DeepSeek API 结项实验（须使用全新 run-id）
+.venv/bin/python scripts/run_final.py --run-id my-new-final --policy api --budget 10 --min-stop 4 --finalize
+
+# 新建等预算四策略对照
+.venv/bin/python scripts/run_final_benchmark.py --benchmark-id my-new-bench --import-api-run my-new-final --budget 10 --random-seeds 10
+```
+
+产出路径：`artifacts/final/deepseek-final-20261212/report/final_report_zh.pdf` 与 `artifacts/final/deepseek-final-20261212/report/figures/fig{1..5}_*.png`。
+

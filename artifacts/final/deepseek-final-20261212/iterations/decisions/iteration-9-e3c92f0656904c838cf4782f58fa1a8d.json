@@ -1,0 +1,132 @@
+{
+  "timestamp_utc": "2026-12-12T11:04:14.781030+00:00",
+  "iteration_id": "iteration-9-e3c92f0656904c838cf4782f58fa1a8d",
+  "iteration_index": 9,
+  "policy": "api",
+  "status": "evaluated",
+  "input_best_experiment_id": "val-agent-5-cauchy-270cc507",
+  "parent_experiment_id": "val-agent-5-cauchy-270cc507",
+  "candidate_experiment_id": "val-agent-9-cauchy-2775bfa9",
+  "proposal": {
+    "action": "propose",
+    "parent_experiment_id": "val-agent-5-cauchy-270cc507",
+    "changes": [
+      {
+        "field": "loss_scale_m",
+        "value": 6.0
+      },
+      {
+        "field": "bias_reg_lambda",
+        "value": 25.0
+      }
+    ],
+    "diagnostic_evidence": "slice_5 CEP90=29.53m with multistart_ambiguity_rate=0.4375 and beacon_pca_aspect_ratio_q90=14.38; slice_6 residual_median=0.748m, abs_res_median/MAD=0.397, mean_bias=2.58dBm; overall residual_skewness=-1.69.",
+    "hypothesis": "Widening cauchy scale to 6m while tightening bias Tikhonov to 25 will reduce slice_5 mirror-ambiguity tail CEP90 without inflating median beyond 110% of 2.346m.",
+    "rationale": "Slice_5's 29.5m tail is driven by reflection ambiguity under extreme PCA aspect ratio; a slightly wider redescending scale keeps more inlier geometry for the multistart to disambiguate, while stronger bias regularization prevents the large slice_6 bias (2.58dBm) from destabilizing the joint solve."
+  },
+  "candidate_method": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 6.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 25.0,
+    "weight_mode": "temporal",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 14
+  },
+  "candidate_canonical": {
+    "loss_family": "cauchy",
+    "loss_scale_m": 6.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 25.0,
+    "weight_mode": "temporal",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 14
+  },
+  "decision": {
+    "accepted": false,
+    "reason": "Rejected: validation CEP90 did not strictly improve.",
+    "best_experiment_id": "val-agent-5-cauchy-270cc507",
+    "current_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 3.5726576420657037,
+      "median_error_m": 2.3462372880779636,
+      "cep50_m": 2.3462372880779636,
+      "cep90_m": 6.065783042071661,
+      "failure_rate_over_30m": 0.017361111111111112,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 50.54921719417709,
+      "mobile_detection": {
+        "precision": 0.6381118881118881,
+        "recall": 0.7635983263598326,
+        "f1": 0.6952380952380952
+      }
+    },
+    "candidate_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 3.775720513884033,
+      "median_error_m": 2.106856958414883,
+      "cep50_m": 2.106856958414883,
+      "cep90_m": 6.234312442969496,
+      "failure_rate_over_30m": 0.024305555555555556,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 45.76082781265237,
+      "mobile_detection": {
+        "precision": 0.946969696969697,
+        "recall": 0.5230125523012552,
+        "f1": 0.6738544474393531
+      }
+    }
+  },
+  "model_traces": [
+    {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "response_id": "fece22d3-79b1-4bf0-9cfa-e77c96dfd671",
+      "prompt_version": "capstone-v1.0",
+      "prompt_chars": 13454,
+      "raw_response": "{\"action\":\"propose\",\"parent_experiment_id\":\"val-agent-5-cauchy-270cc507\",\"changes\":[{\"field\":\"loss_scale_m\",\"value\":4.0},{\"field\":\"bias_reg_lambda\",\"value\":25.0}],\"diagnostic_evidence\":\"slice_5 dominates tail: CEP90=29.53m, failure=0.104, aspect_ratio_q90=14.4, ambiguity=0.4375; slice_6 bias=2.58dBm with abs_resid_median/MAD=0.397; overall residual_skew=-1.69.\",\"hypothesis\":\"Tightening bias_reg_lambda to 25 while keeping cauchy scale 4.0 will shrink b variance (std_estimated_bias 1.10dBm) and reduce slice_5/slice_6 tail CEP90 without raising median above 110% of 2.346m.\",\"rationale\":\"Current best already uses cauchy@4.0; the remaining tail is driven by ill-conditioned geometry (slice_5 aspect 14.4) and bias over-fitting (slice_6 b=2.58dBm). Stronger Tikhonov on b stabilizes the joint estimate under these conditions while preserving the accepted loss/weight/init configuration.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 5923,
+        "completion_tokens": 276,
+        "total_tokens": 6199,
+        "cached_tokens": 768
+      },
+      "inference_seconds": 2.6854,
+      "attempt": 1
+    },
+    {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "response_id": "6afc6854-f138-41fe-bbaf-de685f75b863",
+      "prompt_version": "capstone-v1.0",
+      "prompt_chars": 13634,
+      "raw_response": "{\"action\": \"propose\", \"parent_experiment_id\": \"val-agent-5-cauchy-270cc507\", \"changes\": [{\"field\": \"loss_scale_m\", \"value\": 6.0}, {\"field\": \"bias_reg_lambda\", \"value\": 25.0}], \"diagnostic_evidence\": \"slice_5 CEP90=29.53m with multistart_ambiguity_rate=0.4375 and beacon_pca_aspect_ratio_q90=14.38; slice_6 residual_median=0.748m, abs_res_median/MAD=0.397, mean_bias=2.58dBm; overall residual_skewness=-1.69.\", \"hypothesis\": \"Widening cauchy scale to 6m while tightening bias Tikhonov to 25 will reduce slice_5 mirror-ambiguity tail CEP90 without inflating median beyond 110% of 2.346m.\", \"rationale\": \"Slice_5's 29.5m tail is driven by reflection ambiguity under extreme PCA aspect ratio; a slightly wider redescending scale keeps more inlier geometry for the multistart to disambiguate, while stronger bias regularization prevents the large slice_6 bias (2.58dBm) from destabilizing the joint solve.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 5975,
+        "completion_tokens": 283,
+        "total_tokens": 6258,
+        "cached_tokens": 5760
+      },
+      "inference_seconds": 1.9306,
+      "attempt": 2
+    }
+  ],
+  "proposal_attempts": [
+    {
+      "attempt": 1,
+      "status": "invalid",
+      "error_code": "NO_OP",
+      "feedback": "Field 'loss_scale_m' is already 4.0 on the chosen parent_experiment_id."
+    },
+    {
+      "attempt": 2,
+      "status": "valid",
+      "action": "propose"
+    }
+  ],
+  "error": null
+}

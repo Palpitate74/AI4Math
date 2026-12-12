@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "2026-12-12T11:03:24.164670+00:00",
+  "iteration_id": "iteration-6-9e37f0a699e14604b86c4e88ef66171f",
+  "iteration_index": 6,
+  "policy": "api",
+  "status": "evaluated",
+  "input_best_experiment_id": "val-agent-5-cauchy-270cc507",
+  "parent_experiment_id": "val-agent-5-cauchy-270cc507",
+  "candidate_experiment_id": "val-agent-6-tukey-131c21dc",
+  "proposal": {
+    "action": "propose",
+    "parent_experiment_id": "val-agent-5-cauchy-270cc507",
+    "changes": [
+      {
+        "field": "loss_family",
+        "value": "tukey"
+      },
+      {
+        "field": "loss_scale_m",
+        "value": 6.0
+      }
+    ],
+    "diagnostic_evidence": "slice_5 CEP90=29.53m with multistart_ambiguity_rate=0.4375, aspect_ratio_q90=14.38, tail_to_median=9.91; overall residual_skewness_median=-1.69, q90/q50=4.57",
+    "hypothesis": "Tukey biweight with scale 6m fully rejects the heavy positive NLOS range outliers (skew -1.69) that cauchy at 4m still partially admits, cutting slice_5 tail CEP90 while keeping median within 110%.",
+    "rationale": "Cauchy has unbounded influence tails; slice_5's extreme tail (CEP90 29.5m, 10.4% failures) is driven by large positive range outliers. Tukey's redescending zero-influence beyond scale should suppress these, and scale 6m avoids over-rejection that would inflate median."
+  },
+  "candidate_method": {
+    "loss_family": "tukey",
+    "loss_scale_m": 6.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 8.0,
+    "weight_mode": "temporal",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 14
+  },
+  "candidate_canonical": {
+    "loss_family": "tukey",
+    "loss_scale_m": 6.0,
+    "init_strategy": "multistart_pca_reflect",
+    "bias_mode": "joint_tikhonov",
+    "bias_reg_lambda": 8.0,
+    "weight_mode": "temporal",
+    "soft_weight_floor": 0.05,
+    "irls_iterations": 14
+  },
+  "decision": {
+    "accepted": false,
+    "reason": "Rejected: validation CEP90 did not strictly improve.",
+    "best_experiment_id": "val-agent-5-cauchy-270cc507",
+    "current_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 3.5726576420657037,
+      "median_error_m": 2.3462372880779636,
+      "cep50_m": 2.3462372880779636,
+      "cep90_m": 6.065783042071661,
+      "failure_rate_over_30m": 0.017361111111111112,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 50.54921719417709,
+      "mobile_detection": {
+        "precision": 0.6381118881118881,
+        "recall": 0.7635983263598326,
+        "f1": 0.6952380952380952
+      }
+    },
+    "candidate_metrics": {
+      "n_trials": 288,
+      "mean_error_m": 3.7287962060028996,
+      "median_error_m": 2.061890084481166,
+      "cep50_m": 2.061890084481166,
+      "cep90_m": 6.351916082388454,
+      "failure_rate_over_30m": 0.027777777777777776,
+      "convergence_rate": 1.0,
+      "mean_runtime_ms": 43.88024219431625,
+      "mobile_detection": {
+        "precision": 0.946969696969697,
+        "recall": 0.5230125523012552,
+        "f1": 0.6738544474393531
+      }
+    }
+  },
+  "model_traces": [
+    {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "response_id": "b6db7791-4ac2-4aef-b8c2-1e0c73b490b9",
+      "prompt_version": "capstone-v1.0",
+      "prompt_chars": 11434,
+      "raw_response": "{\"action\":\"propose\",\"parent_experiment_id\":\"val-agent-5-cauchy-270cc507\",\"changes\":[{\"field\":\"loss_family\",\"value\":\"tukey\"},{\"field\":\"loss_scale_m\",\"value\":6.0}],\"diagnostic_evidence\":\"slice_5 CEP90=29.53m with multistart_ambiguity_rate=0.4375, aspect_ratio_q90=14.38, tail_to_median=9.91; overall residual_skewness_median=-1.69, q90/q50=4.57\",\"hypothesis\":\"Tukey biweight with scale 6m fully rejects the heavy positive NLOS range outliers (skew -1.69) that cauchy at 4m still partially admits, cutting slice_5 tail CEP90 while keeping median within 110%.\",\"rationale\":\"Cauchy has unbounded influence tails; slice_5's extreme tail (CEP90 29.5m, 10.4% failures) is driven by large positive range outliers. Tukey's redescending zero-influence beyond scale should suppress these, and scale 6m avoids over-rejection that would inflate median.\"}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 5225,
+        "completion_tokens": 254,
+        "total_tokens": 5479,
+        "cached_tokens": 768
+      },
+      "inference_seconds": 2.2021,
+      "attempt": 1
+    }
+  ],
+  "proposal_attempts": [
+    {
+      "attempt": 1,
+      "status": "valid",
+      "action": "propose"
+    }
+  ],
+  "error": null
+}
