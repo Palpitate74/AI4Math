@@ -51,6 +51,26 @@ def _text(value: Any) -> str:
     return str(value)
 
 
+def _truncate_words(value: Any, max_chars: int = 92) -> str:
+    """Truncate text cleanly at word/punctuation boundaries with ellipsis (never slice mid-word)."""
+    text = " ".join(_text(value).split())
+    if len(text) <= max_chars:
+        return text
+    limit = max(max_chars - 3, 1)
+    cut = text[:limit]
+    if limit < len(text) and not text[limit].isspace():
+        # Find the rightmost whitespace or separator in the latter half (never split decimal numbers at '.')
+        split_idx = -1
+        for sep in (" ", ";", ","):
+            idx = cut.rfind(sep)
+            if idx > split_idx:
+                split_idx = idx
+        if split_idx >= limit // 2:
+            cut = cut[:split_idx]
+    cut = cut.rstrip(" ,;:-")
+    return f"{cut}..."
+
+
 def _num(value: Any, *, percent: bool = False, digits: int = 4) -> str:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         return _MISSING
@@ -258,14 +278,66 @@ def _audit_capstone_evidence(
     return summary, records, experiments, warnings
 
 
+def _audit_benchmark_alignment(
+    run_dir: Path,
+    benchmark_summary: dict[str, Any],
+    benchmark_id: str,
+) -> list[str]:
+    """Verify benchmark scenario digests and generator identity match the primary run manifest."""
+    warnings: list[str] = []
+    manifest_path = run_dir / "protocol" / "manifest.json"
+    bench_proto = _mapping(benchmark_summary.get("protocol_manifest"))
+    if not manifest_path.exists() or not bench_proto:
+        return warnings
+    run_manifest = _read_json(manifest_path)
+    run_digests = _mapping(run_manifest.get("scenario_digests"))
+    bench_digests = _mapping(bench_proto.get("scenario_digests"))
+    if bench_digests and run_digests != bench_digests:
+        warnings.append(f"等预算对照 {benchmark_id} 的 scenario_digests 与主运行 manifest 不一致。")
+    run_gen = _mapping(run_manifest.get("generator"))
+    bench_gen = _mapping(bench_proto.get("generator"))
+    if bench_gen and run_gen != bench_gen:
+        warnings.append(f"等预算对照 {benchmark_id} 的 generator 哈希与主运行 manifest 不一致。")
+    return warnings
+
+
 class _CapstoneAgentDiagram(Flowable):
-    """Vector diagram of the zero-leakage LangGraph capstone research agent."""
+    """Vector diagram of the zero-leakage LangGraph capstone research agent (closed-loop + retry)."""
 
     def __init__(self, paragraph_fn):
         super().__init__()
         self.width = _WIDTH
-        self.height = 122
+        self.height = 134
         self.paragraph = paragraph_fn
+
+    def _draw_arrow_head(self, c, x1: float, y1: float, x2: float, y2: float, size: float = 4.8) -> None:
+        dx, dy = x2 - x1, y2 - y1
+        length = math.hypot(dx, dy)
+        if length <= 1e-6:
+            return
+        ux, uy = dx / length, dy / length
+        c.line(x2, y2, x2 - size * ux + 0.6 * size * uy, y2 - size * uy - 0.6 * size * ux)
+        c.line(x2, y2, x2 - size * ux - 0.6 * size * uy, y2 - size * uy + 0.6 * size * ux)
+
+    def _draw_label(self, c, text: str, cx: float, cy: float, max_w: float, style: str = "diagram_label") -> None:
+        p = self.paragraph(text, style)
+        w, h = p.wrap(max_w, 16)
+        # Measure tight text width via paragraph line widths when available
+        lines = getattr(p, "blPara", None)
+        if lines and getattr(lines, "lines", None):
+            line0 = lines.lines[0]
+            extra = line0[0] if isinstance(line0, tuple) else getattr(line0, "extraSpace", 0.0)
+            actual_w = max(max_w - float(extra or 0.0), 12.0)
+        else:
+            actual_w = w
+        pad_x, pad_y = 3.0, 1.0
+        box_w = min(actual_w + 2 * pad_x, max_w)
+        c.saveState()
+        c.setFillColor(colors.white)
+        c.setStrokeColor(colors.white)
+        c.rect(cx - box_w / 2.0, cy - h / 2.0 - pad_y, box_w, h + 2 * pad_y, fill=1, stroke=0)
+        c.restoreState()
+        p.drawOn(c, cx - actual_w / 2.0, cy - h / 2.0)
 
     def draw(self):
         c = self.canv
@@ -277,8 +349,9 @@ class _CapstoneAgentDiagram(Flowable):
             ("5. 规则判决", "相对全局最优护栏\nCEP90/中位/失败/洁净"),
             ("6. 不可变归档", "decisions/*.json + 成本账\n冻结后 ID/OOD + Conformal"),
         ]
-        box_w, box_h = 152, 42
-        positions = [(0, 74), (178, 74), (356, 74), (356, 12), (178, 12), (0, 12)]
+        box_w, box_h = 152, 40
+        # Top row y=72..112, bottom row y=8..48 -> 24pt center corridor & 22pt top retry corridor
+        positions = [(0, 72), (178, 72), (356, 72), (356, 8), (178, 8), (0, 8)]
         c.setStrokeColor(colors.HexColor("#1f4e79"))
         c.setLineWidth(1.0)
         for (title, body), (x, y) in zip(nodes, positions):
@@ -288,20 +361,38 @@ class _CapstoneAgentDiagram(Flowable):
             _, h = p.wrap(box_w - 12, box_h - 4)
             p.drawOn(c, x + 6, y + (box_h - h) / 2.0)
 
-        arrows = [
-            (152, 95, 178, 95),
-            (330, 95, 356, 95),
-            (432, 74, 432, 54),
-            (356, 33, 330, 33),
-            (178, 33, 152, 33),
+        # Forward cycle arrows: 1->2, 2->3, 3->4, 4->5, 5->6, and closed-loop 6->1
+        forward_arrows = [
+            (152, 92, 178, 92),   # 1 -> 2
+            (330, 92, 356, 92),   # 2 -> 3
+            (432, 72, 432, 48),   # 3 -> 4 (pass)
+            (356, 28, 330, 28),   # 4 -> 5
+            (178, 28, 152, 28),   # 5 -> 6
+            (76, 48, 76, 72),     # 6 -> 1 (closed-loop next iteration)
         ]
-        for x1, y1, x2, y2 in arrows:
+        c.setStrokeColor(colors.HexColor("#1f4e79"))
+        c.setLineWidth(1.05)
+        for x1, y1, x2, y2 in forward_arrows:
             c.line(x1, y1, x2, y2)
-            dx, dy = x2 - x1, y2 - y1
-            length = math.hypot(dx, dy)
-            ux, uy = dx / length, dy / length
-            c.line(x2, y2, x2 - 5 * ux + 3 * uy, y2 - 5 * uy - 3 * ux)
-            c.line(x2, y2, x2 - 5 * ux - 3 * uy, y2 - 5 * uy + 3 * ux)
+            self._draw_arrow_head(c, x1, y1, x2, y2)
+
+        # Labels on vertical cycle edges
+        self._draw_label(c, "校验通过", 458, 60, 48, style="diagram_label")
+        self._draw_label(c, "下一轮迭代（未达预算/未早停）", 150, 60, 140, style="diagram_label")
+
+        # Dashed amber retry loop: 3 (Strict Validation) -> 2 (Hypothesis Proposal) along top corridor
+        c.saveState()
+        c.setStrokeColor(colors.HexColor("#b7791f"))
+        c.setLineWidth(1.0)
+        c.setDash(3.5, 2.5)
+        top_y = 124.0
+        c.line(432, 112, 432, top_y)
+        c.line(432, top_y, 254, top_y)
+        c.line(254, top_y, 254, 112)
+        c.setDash()
+        self._draw_arrow_head(c, 254, top_y, 254, 112)
+        c.restoreState()
+        self._draw_label(c, "校验失败：脱敏反馈重试", 343, 124.5, 130, style="diagram_retry")
 
 
 def build_final_report(
@@ -322,6 +413,7 @@ def build_final_report(
         bench_path = base / "benchmarks" / benchmark_id / "benchmark_summary.json"
         if bench_path.exists():
             benchmark_summary = _read_json(bench_path)
+            warnings.extend(_audit_benchmark_alignment(run_dir, benchmark_summary, benchmark_id))
         else:
             warnings.append(f"指定的等预算对照 {benchmark_id} 未找到。")
 
@@ -330,14 +422,16 @@ def build_final_report(
     styles = {
         "title": ParagraphStyle("title", fontName=cjk, fontSize=16.5, leading=21, textColor=colors.HexColor("#0f2c47"), spaceAfter=4),
         "subtitle": ParagraphStyle("subtitle", fontName=cjk, fontSize=9.2, leading=13, textColor=colors.HexColor("#4a5568"), spaceAfter=8),
-        "h1": ParagraphStyle("h1", fontName=cjk, fontSize=12.0, leading=16, textColor=colors.HexColor("#1f4e79"), spaceBefore=10, spaceAfter=4),
-        "h2": ParagraphStyle("h2", fontName=cjk, fontSize=10.0, leading=14, textColor=colors.HexColor("#2c5282"), spaceBefore=7, spaceAfter=3),
-        "body": ParagraphStyle("body", fontName=cjk, fontSize=8.6, leading=12.8, textColor=colors.HexColor("#1a202c"), spaceAfter=4, wordWrap="CJK"),
-        "bullet": ParagraphStyle("bullet", fontName=cjk, fontSize=8.4, leading=12.2, leftIndent=10, firstLineIndent=-6, textColor=colors.HexColor("#1a202c"), spaceAfter=2.5, wordWrap="CJK"),
-        "header": ParagraphStyle("header", fontName=cjk, fontSize=7.6, leading=10.0, textColor=colors.white, wordWrap="CJK"),
-        "cell": ParagraphStyle("cell", fontName=cjk, fontSize=7.4, leading=9.8, textColor=colors.HexColor("#1a202c"), wordWrap="CJK"),
-        "cell_small": ParagraphStyle("cell_small", fontName=cjk, fontSize=6.8, leading=8.8, textColor=colors.HexColor("#1a202c"), wordWrap="CJK"),
-        "caption": ParagraphStyle("caption", fontName=cjk, fontSize=7.8, leading=10.5, textColor=colors.HexColor("#4a5568"), spaceBefore=2, spaceAfter=6, wordWrap="CJK"),
+        "h1": ParagraphStyle("h1", fontName=cjk, fontSize=12.0, leading=16, textColor=colors.HexColor("#1f4e79"), spaceBefore=9, spaceAfter=4),
+        "h2": ParagraphStyle("h2", fontName=cjk, fontSize=10.0, leading=14, textColor=colors.HexColor("#2c5282"), spaceBefore=6, spaceAfter=3),
+        "body": ParagraphStyle("body", fontName=cjk, fontSize=8.6, leading=12.6, textColor=colors.HexColor("#1a202c"), spaceAfter=4, wordWrap="CJK"),
+        "bullet": ParagraphStyle("bullet", fontName=cjk, fontSize=8.4, leading=12.0, leftIndent=10, firstLineIndent=-6, textColor=colors.HexColor("#1a202c"), spaceAfter=2.5, wordWrap="CJK"),
+        "header": ParagraphStyle("header", fontName=cjk, fontSize=7.6, leading=9.8, textColor=colors.white, wordWrap="CJK"),
+        "cell": ParagraphStyle("cell", fontName=cjk, fontSize=7.4, leading=9.6, textColor=colors.HexColor("#1a202c"), wordWrap="CJK"),
+        "cell_small": ParagraphStyle("cell_small", fontName=cjk, fontSize=6.7, leading=8.2, textColor=colors.HexColor("#1a202c"), wordWrap="CJK"),
+        "diagram_label": ParagraphStyle("diagram_label", fontName=cjk, fontSize=6.5, leading=8.0, textColor=colors.HexColor("#1f4e79"), wordWrap="CJK"),
+        "diagram_retry": ParagraphStyle("diagram_retry", fontName=cjk, fontSize=6.5, leading=8.0, textColor=colors.HexColor("#975a16"), wordWrap="CJK"),
+        "caption": ParagraphStyle("caption", fontName=cjk, fontSize=7.8, leading=10.3, textColor=colors.HexColor("#4a5568"), spaceBefore=2, spaceAfter=5, wordWrap="CJK"),
         "warn": ParagraphStyle("warn", fontName=cjk, fontSize=8.2, leading=11.5, textColor=colors.HexColor("#9b2c2c"), spaceAfter=3, wordWrap="CJK"),
     }
 
@@ -368,10 +462,18 @@ def build_final_report(
             chunks.append(f'<font name="{cur_font}">{escape("".join(buf))}</font>')
         return Paragraph("".join(chunks), styles[style_name])
 
-    def make_table(headers: list[str], rows: list[list[Any]], widths: list[float], *, cell_style: str = "cell") -> Table:
+    def make_table(
+        headers: list[str],
+        rows: list[list[Any]],
+        widths: list[float],
+        *,
+        cell_style: str = "cell",
+        compact: bool = False,
+    ) -> Table:
         total = sum(widths)
         col_widths = [w * _WIDTH / total for w in widths]
         data = [[p(h, "header") for h in headers]] + [[p(c, cell_style) for c in row] for row in rows]
+        vpad = 1.8 if compact else 2.8
         tbl = Table(data, colWidths=col_widths, repeatRows=1)
         tbl.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1f4e79")),
@@ -380,8 +482,8 @@ def build_final_report(
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 4),
             ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-            ("TOPPADDING", (0, 0), (-1, -1), 3),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+            ("TOPPADDING", (0, 0), (-1, -1), vpad),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), vpad),
         ]))
         return tbl
 
@@ -461,7 +563,7 @@ def build_final_report(
     mean_chars = cost.get("mean_prompt_chars")
     if isinstance(mean_chars, (int, float)) and mean_chars > 0:
         pct_smaller = (1.0 - float(mean_chars) / 62361.0) * 100.0
-        prompt_stat_str = f"平均 Prompt 体积 {float(mean_chars) / 1024.0:.1f} KB（较中期 60.9 KB 压缩 {pct_smaller:.1f}%）"
+        prompt_stat_str = f"平均 Prompt 体积 {float(mean_chars) / 1024.0:.1f} KiB（较中期 60.9 KiB 压缩 {pct_smaller:.1f}%）"
     else:
         prompt_stat_str = "紧凑型 JSON 诊断 Prompt（剔除 288 条原始 trial_keys 与潜参数）"
     story.append(p(
@@ -516,7 +618,7 @@ def build_final_report(
             f"{prop.get('parent_experiment_id') or '-'}\n-> {change_txt}",
             delta_txt,
             f"{verdict} ({n_calls}次调用)",
-            f"证据: {_text(prop.get('diagnostic_evidence'))[:110]}\n假设: {_text(prop.get('hypothesis'))[:110]}",
+            f"证据: {_truncate_words(prop.get('diagnostic_evidence'), 92)}\n假设: {_truncate_words(prop.get('hypothesis'), 92)}",
         ])
     if iter_rows:
         story.append(make_table(
@@ -524,14 +626,17 @@ def build_final_report(
             iter_rows,
             [0.35, 1.45, 0.95, 0.75, 2.5],
             cell_style="cell_small",
+            compact=True,
         ))
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 5))
 
     # --- Section 5: Frozen ID/OOD Results, Stratified Bootstrap, Conformal UQ ---
-    story.append(p("五、冻结 ID / OOD Holdout 数学结果、分层 CI 与不确定度校准", "h1"))
-    story.append(p(
-        "所有参数在 frozen_at_utc 冻结后，在全新零碰撞的同分布测试集 final_holdout_id（seeds 71001–71006，384 trials）与未见分布压力集 final_holdout_ood（seeds 81001–81006，384 trials，涵盖 8 锚点极端稀疏 NLOS、-4.0 dBm 负偏差、苛刻共线、共线+偏差耦合与全污染复合场景）上一次性评估，并与未修改的 Midterm NLS、Midterm Winner（Huber+temporal）以及机制消融同场对比。"
-    ))
+    sec5_head: list[Any] = [
+        p("五、冻结 ID / OOD Holdout 数学结果、分层 CI 与不确定度校准", "h1"),
+        p(
+            "所有参数在 frozen_at_utc 冻结后，在全新零碰撞的同分布测试集 final_holdout_id（seeds 71001–71006，384 trials）与未见分布压力集 final_holdout_ood（seeds 81001–81006，384 trials，涵盖 8 锚点极端稀疏 NLOS、-4.0 dBm 负偏差、苛刻共线、共线+偏差耦合与全污染复合场景）上一次性评估，并与未修改的 Midterm NLS、Midterm Winner（Huber+temporal）以及机制消融同场对比。"
+        ),
+    ]
 
     comp_order = [
         ("midterm_nls", "Midterm NLS（未改旧基线）"),
@@ -558,17 +663,19 @@ def build_final_report(
             _num(eo["metrics"]["failure_rate_over_30m"], percent=True) if eo else _MISSING,
             _num(ei["metrics"]["mean_runtime_ms"], digits=2) if ei else _MISSING,
         ])
-    story.append(make_table(
+    sec5_head.append(make_table(
         ["方法", "ID CEP90", "ID CEP50", "ID >30m", "OOD CEP90", "OOD CEP50", "OOD >30m", "单次耗时ms"],
         ho_rows,
         [1.8, 0.65, 0.65, 0.65, 0.70, 0.70, 0.70, 0.65],
+        compact=True,
     ))
-    story.append(Spacer(1, 5))
-    story.append(embed_fig("ecdf", "图 1：冻结 ID（左）与 OOD 压力测试（右）绝对定位误差经验累计分布（ECDF），标出 CEP50、CEP90 与 30m 失败阈值。", 178))
-    story.append(embed_fig("scenarios", "图 2：ID 六场景（左）与 OOD 六压力场景（右）逐场景 CEP90 对比，重点展示共线（collinear）与校准偏移（calibration / neg_bias）瓶颈突破。", 184))
+    story.append(KeepTogether(sec5_head))
+    story.append(Spacer(1, 4))
+    story.append(embed_fig("ecdf", "图 1：冻结 ID（左）与 OOD 压力测试（右）绝对定位误差经验累计分布（ECDF），标出 CEP50、CEP90 与 30m 失败阈值。", 170))
+    story.append(embed_fig("scenarios", "图 2：ID 六场景（左）与 OOD 六压力场景（右）逐场景 CEP90 对比，重点展示共线（collinear）与校准偏移（calibration / neg_bias）瓶颈突破。", 174))
 
-    # Stratified Bootstrap Table
-    story.append(p("5.1 按场景分层配对 Bootstrap 95% 置信区间（2000 次重采样，负值表示结项方案更优）", "h2"))
+    # Stratified Bootstrap Table (KeepTogether prevents 1-row orphan split across pages)
+    bs_block: list[Any] = [p("5.1 按场景分层配对 Bootstrap 95% 置信区间（2000 次重采样，负值表示结项方案更优）", "h2")]
     bs_rows = []
     for split_lbl, bs_key in (("ID Holdout", "stratified_bootstrap_id"), ("OOD Holdout", "stratified_bootstrap_ood")):
         for comp_key, comp_lbl in (("selected_vs_midterm_nls", "Selected - Midterm NLS"), ("selected_vs_midterm_winner", "Selected - Midterm Winner")):
@@ -586,21 +693,25 @@ def build_final_report(
                 "不跨零（确认改善）" if fr["ci95"][1] < 0 else "失败率区间跨零（谨慎解读）",
             ])
     if bs_rows:
-        story.append(make_table(
+        bs_block.append(make_table(
             ["配对比较（分层 Bootstrap）", "Delta CEP90 (95% CI)", "Delta CEP50 (95% CI)", "Delta >30m 失败率 (95% CI)", "失败率显著性核查"],
             bs_rows,
             [1.45, 1.35, 1.25, 1.35, 1.0],
             cell_style="cell_small",
+            compact=True,
         ))
+    story.append(KeepTogether(bs_block))
     story.append(Spacer(1, 5))
-    story.append(embed_fig("bootstrap", "图 3：按场景分层配对 Bootstrap 95% 置信区间森林图（CEP90 差值与 >30m 失败率百分点差值）。", 178))
+    story.append(embed_fig("bootstrap", "图 3：按场景分层配对 Bootstrap 95% 置信区间森林图（CEP90 差值与 >30m 失败率百分点差值）。", 174))
 
     # Split Conformal UQ Table
-    story.append(p("5.2 有限样本 Split Conformal 不确定度校准结果（名义覆盖率 90%）", "h2"))
     cal_fit = _mapping(summary.get("conformal_uq")).get("calibration_fit_selected", {})
-    story.append(p(
-        f"在搜索完全未见的 final_calibration（n={cal_fit.get('n_calibration', _MISSING)}）上拟合 Split Conformal 校准量：常数半径 q_const = {_num(cal_fit.get('constant_radius_m'), digits=3)}m，Fisher 归一化乘子 q_norm = {_num(cal_fit.get('normalized_multiplier'), digits=3)}（理论有限样本交换性区间 [{_num((cal_fit.get('finite_sample_bounds') or [None, None])[0], percent=True)}, {_num((cal_fit.get('finite_sample_bounds') or [None, None])[1], percent=True)}]）。"
-    ))
+    uq_block: list[Any] = [
+        p("5.2 有限样本 Split Conformal 不确定度校准结果（名义覆盖率 90%）", "h2"),
+        p(
+            f"在搜索完全未见的 final_calibration（n={cal_fit.get('n_calibration', _MISSING)}）上拟合 Split Conformal 校准量：常数半径 q_const = {_num(cal_fit.get('constant_radius_m'), digits=3)}m，Fisher 归一化乘子 q_norm = {_num(cal_fit.get('normalized_multiplier'), digits=3)}（理论有限样本交换性区间 [{_num((cal_fit.get('finite_sample_bounds') or [None, None])[0], percent=True)}, {_num((cal_fit.get('finite_sample_bounds') or [None, None])[1], percent=True)}]）。"
+        ),
+    ]
     uq_rows = []
     for split_lbl, key in (("ID Holdout (Selected)", "holdout_id_selected"), ("OOD Holdout (Selected)", "holdout_ood_selected")):
         entry = _mapping(summary.get("conformal_uq")).get(key, {})
@@ -622,21 +733,25 @@ def build_final_report(
                 _num(sub.get("p90_radius_m"), digits=2),
             ])
     if uq_rows:
-        story.append(make_table(
+        uq_block.append(make_table(
             ["评测集与不确定度方法", "实测覆盖率", "Wilson 95% CI", "均半径(m)", "中位半径(m)", "P90半径(m)"],
             uq_rows,
             [2.1, 0.75, 1.15, 0.7, 0.7, 0.7],
+            compact=True,
         ))
+    story.append(KeepTogether(uq_block))
     story.append(Spacer(1, 5))
-    story.append(embed_fig("conformal_uq", "图 4：名义 90% 置信区域的实测覆盖率与 Wilson 95% CI（左），以及 ID 各场景自适应置信半径（右）。", 178))
+    story.append(embed_fig("conformal_uq", "图 4：名义 90% 置信区域的实测覆盖率与 Wilson 95% CI（左），以及 ID 各场景自适应置信半径（右）。", 174))
 
     # --- Section 6: Equal-Budget Search Benchmark ---
-    story.append(p("六、等预算搜索对照：智能体框架的客观方法论评估", "h1"))
     if benchmark_summary:
         pols = _mapping(benchmark_summary.get("policies"))
-        story.append(p(
-            f"在相同验证集（final_validation，288 trials）、相同规范化搜索空间（{benchmark_summary.get('canonical_search_space_size')} 个有效配置）、相同预算 B={benchmark_summary.get('budget')} 次候选评估与完全一致的确定性接受护栏下，正面比较 LangGraph LLM Agent（api）、零泄露规则诊断（diagnostic）、确定性轮询循环坐标搜索（coordinate）与 {benchmark_summary.get('random_seeds')} 组独立种子全局随机搜索（random）。"
-        ))
+        sec6_head: list[Any] = [
+            p("六、等预算搜索对照：智能体框架的客观方法论评估", "h1"),
+            p(
+                f"在相同验证集（final_validation，288 trials）、相同规范化搜索空间（{benchmark_summary.get('canonical_search_space_size')} 个有效配置）、相同预算 B={benchmark_summary.get('budget')} 次候选评估与完全一致的确定性接受护栏下，正面比较 LangGraph LLM Agent（api）、零泄露规则诊断（diagnostic）、确定性轮询循环坐标搜索（coordinate）与 {benchmark_summary.get('random_seeds')} 组独立种子全局随机搜索（random）。"
+            ),
+        ]
         b_rows = []
         for key, label in (("api", "LangGraph LLM Agent (API)"), ("diagnostic", "零泄露规则诊断 (Diagnostic)"), ("coordinate", "循环坐标搜索 (Coordinate)")):
             entry = pols.get(key)
@@ -662,12 +777,14 @@ def build_final_report(
                 f"{rand['holdout_ood_cep90_stats']['median']:.3f} [{rand['holdout_ood_cep90_stats']['min']:.2f}, {rand['holdout_ood_cep90_stats']['max']:.2f}]",
                 _num(rand.get("holdout_ood_failure_mean"), percent=True),
             ])
-        story.append(make_table(
+        sec6_head.append(make_table(
             ["搜索策略（同预算）", "评估/采纳", "验证 CEP90", "ID CEP90", "ID >30m", "OOD CEP90", "OOD >30m"],
             b_rows,
             [1.75, 0.85, 0.9, 0.9, 0.65, 0.9, 0.65],
             cell_style="cell_small",
+            compact=True,
         ))
+        story.append(KeepTogether(sec6_head))
         pw = _mapping(benchmark_summary.get("pairwise_stratified_bootstrap"))
         pw_rows = []
         for split_lbl, suffix in (("ID", "id"), ("OOD", "ood")):
@@ -694,16 +811,20 @@ def build_final_report(
                     verdict,
                 ])
         if pw_rows:
-            story.append(Spacer(1, 4))
-            story.append(make_table(
-                ["API Agent 与等预算基线配对差（分层 Bootstrap）", "Delta CEP90 (95% CI)", "Delta CEP50 (95% CI)", "Delta >30m (95% CI)", "CEP90 统计判定"],
-                pw_rows,
-                [1.6, 1.3, 1.2, 1.25, 0.95],
-                cell_style="cell_small",
-            ))
+            story.append(KeepTogether([
+                Spacer(1, 4),
+                make_table(
+                    ["API Agent 与等预算基线配对差（分层 Bootstrap）", "Delta CEP90 (95% CI)", "Delta CEP50 (95% CI)", "Delta >30m (95% CI)", "CEP90 统计判定"],
+                    pw_rows,
+                    [1.6, 1.3, 1.2, 1.25, 0.95],
+                    cell_style="cell_small",
+                    compact=True,
+                ),
+            ]))
         story.append(Spacer(1, 5))
-        story.append(embed_fig("benchmark", "图 5：等预算验证集最优 CEP90 收敛轨迹（左）与各策略冻结 ID/OOD Holdout 性能对照（右）。", 178))
+        story.append(embed_fig("benchmark", "图 5：等预算验证集最优 CEP90 收敛轨迹（左）与各策略冻结 ID/OOD Holdout 性能对照（右）。", 174))
     else:
+        story.append(p("六、等预算搜索对照：智能体框架的客观方法论评估", "h1"))
         story.append(p("本次报告构建未传入 --benchmark-id，等预算对照章节留空；请使用 --benchmark-id 参数离线挂载等预算基准摘要。", "warn"))
 
     # --- Section 7: Audit, Limitations, Reproduction ---

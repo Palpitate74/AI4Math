@@ -13,7 +13,12 @@ import pytest
 from ble_agent.final_experiment import run_final_experiment
 from ble_agent.final_graph import run_final_iteration
 from ble_agent.final_models import FinalMethodConfig
-from ble_agent.final_report import _audit_capstone_evidence, build_final_report
+from ble_agent.final_report import (
+    _audit_benchmark_alignment,
+    _audit_capstone_evidence,
+    _truncate_words,
+    build_final_report,
+)
 from ble_agent.final_runtime import final_execution_identity
 from ble_agent.models import ScenarioConfig
 from ble_agent.plotting import generate_all_capstone_figures
@@ -181,3 +186,27 @@ def test_capstone_evidence_auditor_catches_freeze_order_violation(tmp_path: Path
     atomic_json(run_dir / "summary.json", summary)
     _, _, _, warnings2 = _audit_capstone_evidence(run_dir, "tiny_audit_run")
     assert any("早于冻结时间" in w for w in warnings2)
+
+
+def test_truncate_words_preserves_word_boundaries_and_benchmark_alignment(tmp_path: Path, monkeypatch):
+    sample = "Redescending Cauchy loss will suppress heavy positive NLOS range outliers, reducing CEP90 and failure rate"
+    out = _truncate_words(sample, max_chars=75)
+    assert out.endswith("...")
+    assert len(out) <= 75
+    # Verify last word before ellipsis is a complete token from the original sentence
+    last_word = out[:-3].split()[-1]
+    assert last_word in sample.split()
+    assert _truncate_words("short text", max_chars=50) == "short text"
+    # Never split decimal numbers like 0.375 at '.'
+    dec = _truncate_words("slice_5 cep90=32.93 with temporal_std=2.08 and ambiguity_rate=0.375 extra tail", max_chars=66)
+    assert not dec.endswith("=0...")
+
+    base = _run_tiny_finalized_diagnostic(tmp_path, monkeypatch, run_id="tiny_align_run")
+    run_dir = base / "tiny_align_run"
+    manifest = json.loads((run_dir / "protocol" / "manifest.json").read_text(encoding="utf-8"))
+    assert _audit_benchmark_alignment(run_dir, {"protocol_manifest": manifest}, "ok_bench") == []
+
+    bad_manifest = json.loads(json.dumps(manifest))
+    bad_manifest["scenario_digests"]["final_holdout_id"] = "tampered_digest"
+    warns = _audit_benchmark_alignment(run_dir, {"protocol_manifest": bad_manifest}, "bad_bench")
+    assert any("scenario_digests" in w for w in warns)

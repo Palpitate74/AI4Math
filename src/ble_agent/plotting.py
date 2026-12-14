@@ -220,6 +220,10 @@ def plot_bootstrap_forest(summary: dict[str, Any], out_path: Path) -> Path:
         y = np.arange(len(labels))
         ax.axvline(0.0, color="#c0392b", linestyle="--", linewidth=1.0)
         if labels:
+            xmin = min(pts[i] - lo_err[i] for i in range(len(labels)))
+            xmax = max(0.0, max(pts[i] + hi_err[i] for i in range(len(labels))))
+            span = max(xmax - xmin, 1.0)
+            ax.set_xlim(xmin - 0.22 * span, xmax + 0.14 * span)
             for idx in range(len(labels)):
                 ax.errorbar(
                     pts[idx], y[idx],
@@ -227,15 +231,21 @@ def plot_bootstrap_forest(summary: dict[str, Any], out_path: Path) -> Path:
                     fmt="o", color=cols[idx], ecolor=cols[idx],
                     elinewidth=2.0, capsize=4, markersize=5.5,
                 )
+                label_txt = f"{pts[idx]:+.2f}{unit} [{pts[idx]-lo_err[idx]:+.2f}, {pts[idx]+hi_err[idx]:+.2f}]"
+                hi_val = pts[idx] + hi_err[idx]
+                if hi_val < 0.0 and pts[idx] > -0.28 * span:
+                    # Right-align strictly left of the x=0 reference line so dashed line never crosses text
+                    tx = -0.025 * span
+                    ha = "right"
+                else:
+                    tx = pts[idx]
+                    ha = "center"
                 ax.text(
-                    pts[idx], y[idx] - 0.16,
-                    f"{pts[idx]:+.2f}{unit} [{pts[idx]-lo_err[idx]:+.2f}, {pts[idx]+hi_err[idx]:+.2f}]",
-                    ha="center", va="bottom", fontsize=6.7, color=cols[idx],
+                    tx, y[idx] - 0.16,
+                    label_txt,
+                    ha=ha, va="bottom", fontsize=6.7, color=cols[idx],
+                    bbox=dict(facecolor="white", alpha=0.82, edgecolor="none", pad=0.6),
                 )
-            xmin = min(pts[i] - lo_err[i] for i in range(len(labels)))
-            xmax = max(0.0, max(pts[i] + hi_err[i] for i in range(len(labels))))
-            span = max(xmax - xmin, 1.0)
-            ax.set_xlim(xmin - 0.22 * span, xmax + 0.16 * span)
         ax.set_yticks(y)
         ax.set_yticklabels(labels, fontsize=7.6)
         ax.set_ylim(-0.65, max(len(labels) - 0.35, 0.65))
